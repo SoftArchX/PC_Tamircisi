@@ -143,7 +143,7 @@ G.steps = (function () {
       if (!wb.drag) return;
       const p = wb.drag.part;
       if (S.hit(x, y, { x: p.x - 26, y: p.y - 26, w: p.w + 52, h: p.h + 52 })) {
-        p.state = 'in'; wb.drag = null;
+        p.state = 'in'; wb.drag = null; D.uncarry(wb.devOf(p), p);
         G.audio.sfx.snap(); wb.pop(p.x + p.w / 2, p.y + p.h / 2, '#ffd166', 8, 34);
         wb.complete();
       }
