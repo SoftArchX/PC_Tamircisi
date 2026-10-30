@@ -147,6 +147,7 @@ G.wb = (function () {
   };
   W.sendToTray = function (p) {
     p.state = 'tray'; p.tstamp = ++stamp;
+    D.carry(W.devOf(p), p);        // üstündeki parçalar onunla gider
     G.audio.sfx.snap();
     const c = W.trayCell(Math.min(7, W.trayParts().indexOf(p)));
     W.pop(c.x + 19, c.y + 18, '#ffd166', 6, 30);
