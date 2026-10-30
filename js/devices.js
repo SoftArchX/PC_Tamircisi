@@ -70,7 +70,6 @@ G.devices = (function () {
     for (let i = 0; i < 6; i++) r('#15171e', 26, 118 + i * 5, 64, 2);
     [[10, 10], [264, 10], [10, 162], [264, 162]].forEach(f => { r('#0f1015', f[0], f[1], 26, 18); r('#1b1d26', f[0] + 1, f[1] + 1, 24, 16); });
     r('#c9ccd6', 118, 146, 64, 28); r('#eef0f8', 119, 147, 62, 26);
-    G.text(ctx, 'SAX-15', 150, 149, { size: 13, align: 'center', color: '#2a2d38', shadow: false });
     for (let i = 0; i < 22; i++) r('#2a2d38', 124 + i * 2 + (i % 3), 163, 1 + (i % 2), 8);
     r('#ffb703', 108, 24, 4, 4); G.text(ctx, 'SoftArchX', 32, 30, { size: 11, color: '#4a4f66', shadow: false });
   };
@@ -97,7 +96,6 @@ G.devices = (function () {
     for (let i = 1; i < 5; i++) r('#1a1c25', i * 35, 3, 1, p.h - 6);
     r('#c9ccd6', 40, 26, 96, 22); r('#eef0f8', 41, 27, 94, 20);
     G.text(ctx, 'LI-ION 11.4V  45Wh', 88, 29, { size: 12, align: 'center', color: '#2a2d38', shadow: false });
-    G.text(ctx, 'SAX-BAT', 88, 38, { size: 10, align: 'center', color: '#9096a6', shadow: false });
     r('#ef6f6c', p.w - 10, 6, 5, 5);
   };
 
