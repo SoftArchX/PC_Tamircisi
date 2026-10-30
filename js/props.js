@@ -173,7 +173,7 @@ G.props = (function () {
   });
   def('poster', 20, 24, null, (x0, x, y) => {
     r('#1a1a2e', x, y, 20, 24); r('#26264a', x + 2, y + 2, 16, 20);
-    G.text(cx, 'SAX', x + 10, y + 5, { size: 8, align: 'center', font: G.HEAD, color: '#ffb703', shadow: false });
+    r('#ffb703', x + 5, y + 6, 10, 2);
     r('#4cc9f0', x + 4, y + 15, 12, 1); G.text(cx, 'Tamir', x + 10, y + 17, { size: 7, align: 'center', color: '#9096a6', shadow: false });
   }, { wall: true });
   def('window', 28, 26, null, (x0, x, y, t, o) => {
