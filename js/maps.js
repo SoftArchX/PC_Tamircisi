@@ -1,4 +1,4 @@
-/* maps.js : sahneler — Sokak (Elbistan), Tamir Dükkanı, IKEA, Toptancı.
+/* maps.js : sahneler — Sokak (Çarşı), Tamir Dükkanı, IKEA, Toptancı.
    Zemin karoları + prop'lar + kapılar + NPC'ler kodla üretilir. */
 'use strict';
 
@@ -36,7 +36,7 @@ G.scenes = {};
     // gölet
     fill(g, 42, 20, 50, 27, 'v');
 
-    const sc = { id: 'street', name: 'Elbistan Çarşısı', w: w, h: h, ground: g, theme: {}, props: [], doors: [], npcs: [], interior: false, interact: [], spawn: { x: 27 * T + 8, y: 11 * T } };
+    const sc = { id: 'street', name: 'Çarşı', w: w, h: h, ground: g, theme: {}, props: [], doors: [], npcs: [], interior: false, interact: [], spawn: { x: 27 * T + 8, y: 11 * T } };
 
     const B = (bx, opt) => { const b = G.props.makeBuilding(bx * T, 4 * T, opt); sc.props.push(b); return b; };
     const fir = B(2, { wt: 8, ht: 6, wall: '#e8c98f', roof: '#b5533c', trim: '#f6ecd0', doorX: 3, awn: ['#d9534f', '#f3e7c8'], sign: 'FIRIN', signBg: '#8a5a34', signFg: '#f6ecd0' });
@@ -80,7 +80,7 @@ G.scenes = {};
 
     // NPC'ler
     sc.npcs.push({ id: 'tahsin', name: 'Tahsin Amca', x: 10 * T + 6, y: 20 * T + 8, dir: 'left', pal: { shirt: '#8a7a5a', pants: '#3a3a44', hair: '#c9c9c9', skin: '#e0b088' }, opt: { cap: '#5a4a3a', beard: true },
-      lines: [['Buyur evladım, bir çay demledim, iç de hava at.', 'Elbistan\'da bilgisayar tamircisi mi? Eskiden radyo tamir ederlerdi, şimdi bunlar.'], ['Cihazın içi tozlanınca ısınır, tıpkı bizim samovar gibi.', 'Fırçayı yumuşak tut, oğlum.'], ['Gelen müşteriyi iyi ağırla, çay ikram etmeyi de unutma.']] });
+      lines: [['Buyur evladım, bir çay demledim, iç de hava at.', 'Burada bilgisayar tamircisi mi? Eskiden radyo tamir ederlerdi, şimdi bunlar.'], ['Cihazın içi tozlanınca ısınır, tıpkı bizim samovar gibi.', 'Fırçayı yumuşak tut, oğlum.'], ['Gelen müşteriyi iyi ağırla, çay ikram etmeyi de unutma.']] });
     sc.npcs.push({ id: 'recep', name: 'Recep Abi', x: 31 * T + 4, y: 23 * T, dir: 'left', pal: { shirt: '#f3e7c8', pants: '#5a3a28', hair: '#2a1c12', skin: '#e6b98e' }, opt: { cap: '#f3e7c8', apron: '#d9534f' },
       lines: [['Maraş dondurması, bıçakla yenir! Kaşıkla yemek ayıp olur.', 'Dondurmayı mı yoksa parayı mı tercih edersin? Ben ikisini de severim.'], ['Sen dükkanı işletiyorsun, biliyorum. Bir gün laptopumu da getireceğim.']] });
     sc.npcs.push({ id: 'emre', name: 'Emre', x: 20 * T, y: 22 * T, dir: 'down', wander: true, pal: { shirt: '#e08a3a', pants: '#2a3348', hair: '#6a3a1a', skin: '#f4d2b0' }, opt: {},
