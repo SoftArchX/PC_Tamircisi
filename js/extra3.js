@@ -110,7 +110,9 @@
       const p = w.drag.part;
       if (w.drag.from === 'dev') { if (w.inTray(x, y)) { w.sendToTray(p); s.moved[p.id] = 1; } return; }
       if (S.hit(x, y, { x: p.x - 26, y: p.y - 26, w: p.w + 52, h: p.h + 52 })) {
-        p.state = 'in'; G.audio.sfx.snap(); w.pop(p.x + p.w / 2, p.y + p.h / 2, '#ffd166', 8, 34);
+        const par = p.on && s.d.byId[p.on];
+        if (par && par.state !== 'in') { w.say('Önce ' + par.name + ' takılmalı.', C.red); G.audio.sfx.deny(); return; }   // havada parça olmaz
+        p.state = 'in'; D.uncarry(s.d, p); G.audio.sfx.snap(); w.pop(p.x + p.w / 2, p.y + p.h / 2, '#ffd166', 8, 34);
       }
     },
     update(w, s, dt) {
