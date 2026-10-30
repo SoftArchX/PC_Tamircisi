@@ -6,7 +6,7 @@ G.EN = {
   'PC Tamircisi — SoftArchX': 'PC Repairman — SoftArchX', '★ Dükkan': '★ Shop', 'MAĞAZA': 'STORE', 'Kapat': 'Close',
   'DURAKLADI': 'PAUSED', 'Devam Et': 'Continue', 'Kaydet': 'Save', 'Sesi Kapat': 'Sound Off', 'Sesi Aç': 'Sound On',
   'Tam Ekran': 'Fullscreen', 'Ana Menü': 'Main Menu', 'Gün bitti': 'Day Over', 'Yeni Güne Başla': 'Start New Day',
-  'PC TAMİRCİSİ': 'PC REPAIRMAN', 'SoftArchX Tamir Dükkanı · Elbistan': 'SoftArchX Repair Shop · Elbistan',
+  'PC TAMİRCİSİ': 'PC REPAIRMAN', 'SoftArchX Tamir Dükkanı': 'SoftArchX Repair Shop',
   'Yeni Oyun': 'New Game', 'Nasıl Oynanır?': 'How to Play?', 'NASIL OYNANIR': 'HOW TO PLAY', 'GERİ': 'BACK',
   'Yatay ve tam ekran oynanır': 'Best played in landscape and fullscreen', 'Telefonu yatay çevir': 'Rotate your phone to landscape',
   'Başarımlar': 'Achievements', 'BAŞARIMLAR': 'ACHIEVEMENTS', 'Tamam': 'OK',
