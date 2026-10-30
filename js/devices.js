@@ -279,14 +279,14 @@ G.devices = (function () {
     const d = newDev('laptop', 300, 190);
     d.flags.batt = true;
     part(d, { id: 'board', kind: 'lap_board', name: 'Anakart', x: 80, y: 42, w: 280, h: 170, z: 1, fixed: true });
-    part(d, { id: 'battery', kind: 'lap_battery', name: 'Batarya', x: 84, y: 142, w: 176, h: 74, z: 2, fixed: true });
-    part(d, { id: 'ram1', kind: 'lap_ram', name: 'RAM', x: 92, y: 52, w: 72, h: 14, z: 3, fixed: true });
-    part(d, { id: 'ram2', kind: 'lap_ram', name: 'RAM', x: 92, y: 70, w: 72, h: 14, z: 3, fixed: true });
-    part(d, { id: 'ssd', kind: 'lap_ssd', name: 'SSD', x: 92, y: 96, w: 56, h: 14, z: 3, fixed: true });
-    part(d, { id: 'cpu', kind: 'lap_cpu', name: 'İşlemci', x: 234, y: 74, w: 28, h: 28, z: 4, fixed: true, paste: { old: 1, nr: 0 } });
-    part(d, { id: 'battc', kind: 'batt_conn', name: 'Batarya konnektörü', x: 258, y: 170, w: 16, h: 14, z: 4, fixed: true, tap: true, flag: 'batt' });
-    const block = part(d, { id: 'block', kind: 'lap_block', name: 'Bakır blok', x: 208, y: 60, w: 142, h: 52, z: 5, held: ['block_s'], paste: { old: 1, nr: 0 } });
-    const fanp = part(d, { id: 'fan', kind: 'lap_fan', name: 'Fan', x: 298, y: 52, w: 50, h: 50, z: 6, held: ['fan_s'], dust: 1 });
+    part(d, { id: 'battery', on: 'board', kind: 'lap_battery', name: 'Batarya', x: 84, y: 142, w: 176, h: 74, z: 2, fixed: true });
+    part(d, { id: 'ram1', on: 'board', kind: 'lap_ram', name: 'RAM', x: 92, y: 52, w: 72, h: 14, z: 3, fixed: true });
+    part(d, { id: 'ram2', on: 'board', kind: 'lap_ram', name: 'RAM', x: 92, y: 70, w: 72, h: 14, z: 3, fixed: true });
+    part(d, { id: 'ssd', on: 'board', kind: 'lap_ssd', name: 'SSD', x: 92, y: 96, w: 56, h: 14, z: 3, fixed: true });
+    part(d, { id: 'cpu', on: 'board', kind: 'lap_cpu', name: 'İşlemci', x: 234, y: 74, w: 28, h: 28, z: 4, fixed: true, paste: { old: 1, nr: 0 } });
+    part(d, { id: 'battc', on: 'board', kind: 'batt_conn', name: 'Batarya konnektörü', x: 258, y: 170, w: 16, h: 14, z: 4, fixed: true, tap: true, flag: 'batt' });
+    const block = part(d, { id: 'block', on: 'board', kind: 'lap_block', name: 'Bakır blok', x: 208, y: 60, w: 142, h: 52, z: 5, held: ['block_s'], paste: { old: 1, nr: 0 } });
+    const fanp = part(d, { id: 'fan', on: 'board', kind: 'lap_fan', name: 'Fan', x: 298, y: 52, w: 50, h: 50, z: 6, held: ['fan_s'], dust: 1 });
     const cover = part(d, { id: 'cover', kind: 'lap_cover', name: 'Arka kapak', x: 72, y: 36, w: 300, h: 190, z: 10, held: ['cover_s'] });
     [[212, 64], [268, 64], [212, 108], [268, 108]].forEach(s => screw(d, 'block', 'block_s', s[0], s[1]));
     [[302, 56], [344, 56], [323, 98]].forEach(s => screw(d, 'fan', 'fan_s', s[0], s[1]));
@@ -303,20 +303,20 @@ G.devices = (function () {
     ['cab24', 'cabcpu', 'cabgpu'].forEach(k => { d.flags[k] = !build; });
     const st = build ? 'tray' : 'in';
     const mobo = part(d, { id: 'mobo', kind: 'pc_mobo', name: 'Anakart', x: 118, y: 42, w: 190, h: 150, z: 1, fixed: !build, state: st, held: ['mobo_s'] });
-    part(d, { id: 'cpu', kind: 'pc_cpu', name: 'İşlemci', x: 186, y: 72, w: 28, h: 28, z: 2, fixed: !build, state: st });
-    part(d, { id: 'ram1', kind: 'pc_ram', name: 'RAM 1', x: 244, y: 52, w: 7, h: 62, z: 3, fixed: !build, state: st });
-    part(d, { id: 'ram2', kind: 'pc_ram', name: 'RAM 2', x: 254, y: 52, w: 7, h: 62, z: 3, fixed: !build, state: st });
-    part(d, { id: 'ssd', kind: 'pc_ssd', name: 'SSD', x: 262, y: 122, w: 36, h: 10, z: 3, fixed: !build, state: st });
-    part(d, { id: 'gpu', kind: 'pc_gpu', name: 'Ekran kartı', x: 100, y: 140, w: 188, h: 32, z: 4, held: ['gpu_s'], state: st });
-    part(d, { id: 'cooler', kind: 'pc_cooler', name: 'CPU soğutucu', x: 172, y: 58, w: 56, h: 56, z: 5, held: ['cooler_s'], dust: 1, state: st });
+    part(d, { id: 'cpu', on: 'mobo', kind: 'pc_cpu', name: 'İşlemci', x: 186, y: 72, w: 28, h: 28, z: 2, fixed: !build, state: st });
+    part(d, { id: 'ram1', on: 'mobo', kind: 'pc_ram', name: 'RAM 1', x: 244, y: 52, w: 7, h: 62, z: 3, fixed: !build, state: st });
+    part(d, { id: 'ram2', on: 'mobo', kind: 'pc_ram', name: 'RAM 2', x: 254, y: 52, w: 7, h: 62, z: 3, fixed: !build, state: st });
+    part(d, { id: 'ssd', on: 'mobo', kind: 'pc_ssd', name: 'SSD', x: 262, y: 122, w: 36, h: 10, z: 3, fixed: !build, state: st });
+    part(d, { id: 'gpu', on: 'mobo', kind: 'pc_gpu', name: 'Ekran kartı', x: 100, y: 140, w: 188, h: 32, z: 4, held: ['gpu_s'], state: st });
+    part(d, { id: 'cooler', on: 'mobo', kind: 'pc_cooler', name: 'CPU soğutucu', x: 172, y: 58, w: 56, h: 56, z: 5, held: ['cooler_s'], dust: 1, state: st });
     part(d, { id: 'psu', kind: 'pc_psu', name: 'PSU', x: 70, y: 196, w: 310, h: 38, z: 6, fixed: true });
     part(d, { id: 'fanR', kind: 'pc_fan', name: 'Kasa fanı', x: 76, y: 48, w: 32, h: 32, z: 3, fixed: true, dust: 1, seed: 1 });
     part(d, { id: 'fanF1', kind: 'pc_fan', name: 'Kasa fanı', x: 340, y: 44, w: 32, h: 32, z: 3, fixed: true, dust: 1, seed: 2 });
     part(d, { id: 'fanF2', kind: 'pc_fan', name: 'Kasa fanı', x: 340, y: 84, w: 32, h: 32, z: 3, fixed: true, dust: 1, seed: 3 });
     part(d, { id: 'fanF3', kind: 'pc_fan', name: 'Kasa fanı', x: 340, y: 124, w: 32, h: 32, z: 3, fixed: true, dust: 1, seed: 4 });
-    part(d, { id: 'cab24', kind: 'cable', name: '24 pin kablo', x: 296, y: 96, w: 10, h: 26, z: 7, fixed: true, tap: true, flag: 'cab24', color: '#1a1c25', stripe: '#ffb703', path: [[301, 122], [301, 196]] });
-    part(d, { id: 'cabcpu', kind: 'cable', name: 'CPU güç kablosu', x: 188, y: 44, w: 22, h: 7, z: 7, fixed: true, tap: true, flag: 'cabcpu', color: '#1a1c25', stripe: '#4cc9f0', path: [[199, 44], [199, 36], [90, 36], [90, 196]] });
-    part(d, { id: 'cabgpu', kind: 'cable', name: 'GPU güç kablosu', x: 240, y: 132, w: 16, h: 7, z: 7, fixed: true, tap: true, flag: 'cabgpu', color: '#1a1c25', stripe: '#ef6f6c', path: [[248, 132], [248, 128], [318, 128], [318, 196]] });
+    part(d, { id: 'cab24', on: 'mobo', kind: 'cable', name: '24 pin kablo', x: 296, y: 96, w: 10, h: 26, z: 7, fixed: true, tap: true, flag: 'cab24', color: '#1a1c25', stripe: '#ffb703', path: [[301, 122], [301, 196]] });
+    part(d, { id: 'cabcpu', on: 'mobo', kind: 'cable', name: 'CPU güç kablosu', x: 188, y: 44, w: 22, h: 7, z: 7, fixed: true, tap: true, flag: 'cabcpu', color: '#1a1c25', stripe: '#4cc9f0', path: [[199, 44], [199, 36], [90, 36], [90, 196]] });
+    part(d, { id: 'cabgpu', on: 'mobo', kind: 'cable', name: 'GPU güç kablosu', x: 240, y: 132, w: 16, h: 7, z: 7, fixed: true, tap: true, flag: 'cabgpu', color: '#1a1c25', stripe: '#ef6f6c', path: [[248, 132], [248, 128], [318, 128], [318, 196]] });
     part(d, { id: 'glass', kind: 'pc_glass', name: 'Temperli cam', x: 70, y: 30, w: 310, h: 204, z: 10, held: ['glass_s'] });
     [[78, 38], [370, 38], [78, 226], [370, 226]].forEach(s => screw(d, 'glass', 'glass_s', s[0], s[1], 'thumb'));
     [[175, 61], [223, 61], [175, 109], [223, 109]].forEach(s => screw(d, 'cooler', 'cooler_s', s[0], s[1]));
@@ -347,11 +347,26 @@ G.devices = (function () {
   D.groupScrews = (dev, gid) => dev.screws.filter(s => s.gid === gid);
   D.groupDone = (dev, gid, state) => dev.screws.filter(s => s.gid === gid).every(s => s.state === state);
 
+  /* bir parça sökülünce üstünde duran parçalar onunla birlikte gider ('carried'), geri takılınca yerine döner */
+  D.carry = function (dev, p) {
+    dev.parts.forEach(c => { if (c.on === p.id && c.state === 'in') { c.state = 'carried'; D.carry(dev, c); } });
+  };
+  D.uncarry = function (dev, p) {
+    dev.parts.forEach(c => { if (c.on === p.id && c.state === 'carried') { c.state = 'in'; D.uncarry(dev, c); } });
+  };
+  D.isAbove = function (dev, p, id) {          // p, id parçasının (dolaylı) üstünde mi?
+    for (let k = 0; p && p.on && k < 6; k++) { if (p.on === id) return true; p = dev.byId[p.on]; }
+    return false;
+  };
+
+  /* parçanın üzerinde durduğu parça takılı mı? (değilse parça havada kalmaz: çizilmez, tıklanmaz) */
+  D.hosted = (dev, p) => { const h = p.on && dev.byId[p.on]; return !h || h.state === 'in'; };
+
   /* (x,y) noktasındaki en üstteki takılı parça */
   D.topAt = function (dev, x, y, ignoreId) {
     const list = D.sortedParts(dev).reverse();
     for (const p of list) {
-      if (p.state !== 'in' || p.id === ignoreId) continue;
+      if (p.state !== 'in' || p.id === ignoreId || !D.hosted(dev, p)) continue;
       if (x >= p.x - 1 && x <= p.x + p.w + 1 && y >= p.y - 1 && y <= p.y + p.h + 1) return p;
     }
     return null;
@@ -406,6 +421,8 @@ G.devices = (function () {
     const list = D.sortedParts(dev);
     for (const p of list) {
       if (p.state !== 'in' || p.id === skipId) continue;
+      if (!D.hosted(dev, p)) continue;
+      if (skipId && D.isAbove(dev, p, skipId)) continue;      // sürüklenen parçayla giden parçalar da çizilmez
       D.drawPart(ctx, p, wb, dev, p.x, p.y);
       cx = ctx;
       for (const s of dev.screws) if (s.part === p.id) {
