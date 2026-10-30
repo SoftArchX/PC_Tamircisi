@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0914">
+<title>PC Tamircisi — SoftArchX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="screen">
+  <canvas id="game" width="480" height="270"></canvas>
+
+  <div id="ui">
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <span class="chip money">₺ <b id="moneyVal">0</b></span>
+      <span class="chip"><i class="ic termal"></i><span id="termalVal">0</span></span>
+      <span class="chip"><i class="ic sivi"></i><span id="sivimetalVal">0</span></span>
+      <span class="chip"><i class="ic yedek"></i><span id="yedekVal">0</span></span>
+      <span class="chip lvl">★ Dükkan <span id="lvlVal">0</span></span>
+      <span class="chip clock"><span id="dayVal">Gün 1</span>&nbsp;·&nbsp;<span id="timeVal">09:00</span></span>
+    </div>
+    <div id="topRight" class="hidden">
+      <button id="btnMute" title="Ses">🔊</button>
+      <button id="btnFull" title="Tam ekran">⛶</button>
+      <button id="btnMenu" title="Menü">☰</button>
+    </div>
+
+    <div id="toasts"></div>
+    <div id="banner"></div>
+
+    <!-- diyalog -->
+    <div id="dialog" class="hidden">
+      <div id="dlgWho"></div>
+      <div id="dlgTxt"></div>
+      <div id="dlgChoices"></div>
+      <div id="dlgHint" class="hidden">▼</div>
+    </div>
+
+    <!-- mağaza paneli -->
+    <div id="shop" class="panel hidden">
+      <h2 id="shopTitle">MAĞAZA</h2>
+      <div id="shopMoney"></div>
+      <div id="shopList"></div>
+      <button id="shopClose" class="btn">Kapat</button>
+    </div>
+
+    <!-- duraklatma -->
+    <div id="pause" class="panel hidden">
+      <h2>DURAKLADI</h2>
+      <div class="card">
+        <div class="col">
+          <button id="pResume" class="btn primary">Devam Et</button>
+          <button id="pSave" class="btn">Kaydet</button>
+          <button id="pSound" class="btn">Sesi Kapat</button>
+          <button id="pFull" class="btn">Tam Ekran</button>
+          <button id="pTitle" class="btn danger">Ana Menü</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- gün sonu -->
+    <div id="dayend" class="panel hidden">
+      <h2 id="deTitle">Gün bitti</h2>
+      <div class="card">
+        <div id="deBody" class="col"></div>
+        <button id="deBtn" class="btn primary">Yeni Güne Başla</button>
+      </div>
+    </div>
+
+    <!-- başlık ekranı -->
+    <div id="title" class="panel">
+      <div class="logo">PC TAMİRCİSİ</div>
+      <div class="sub">SoftArchX Tamir Dükkanı · Elbistan</div>
+      <div class="btns">
+        <button id="btnContinue" class="btn primary hidden">Devam Et</button>
+        <button id="btnNew" class="btn primary">Yeni Oyun</button>
+        <button id="btnHow" class="btn">Nasıl Oynanır?</button>
+      </div>
+      <div class="foot">Yatay ve tam ekran oynanır</div>
+    </div>
+
+    <!-- nasıl oynanır -->
+    <div id="how" class="panel hidden" style="z-index:9">
+      <h2>NASIL OYNANIR</h2>
+      <div class="card">
+        <p><b>Yürü:</b> ekran joystick'i ya da ok tuşları / WASD.</p>
+        <p><b>Konuş / al:</b> A düğmesi ya da E · <b>Geri:</b> B ya da Esc.</p>
+        <p>Müşteriyle konuş, işi kabul et. Cihaz <b>tezgaha</b> gelir: tornavidayla vidaları sök (bas ve tut, kaydır), parçaları sağdaki tepsiye sürükle, macunu ve sıvı metali sık, fırçala, lehimle, testi yap.</p>
+        <p>Malzeme için <b>Toptancı</b>'ya, mobilya için <b>IKEA</b>'ya uğra. Az hata = 3 yıldız = bahşiş.</p>
+        <p><b>Yeni işler:</b> Batarya, RAM/SSD yükseltme, ekran değişimi ve virüs temizliği.</p>
+        <p><b>Manuel mod:</b> başlık ya da duraklatma menüsünden aç. Talimat ve vurgular gizlenir, ücret x1.5 olur. Takılırsan H tuşu / İPUCU düğmesi (yarım hata).</p>
+        <p><b>Ustalık:</b> her iş XP verir, seviye atlayınca ödül ve daha yüksek ücret gelir. Günlük hedefi tut, üst üste 3 yıldızla seri yap, VIP müşterilere dikkat et. Toptancı'dan dükkân yükseltmeleri al, duraklatma menüsünden başarımlara bak.</p>
+        <p><b>Zor mod:</b> başlık ya da duraklatma menüsünden aç. Sök, tak, konnektör, vida: sırayı sen belirlersin, ipucu yok, ücret x2.4. Hatalar engellenmez ama geri alınmaz: eksik kalan vida/parça/konnektör son testte cihazı bozar, iş başarısız olur ve ücret alamazsın.</p>
+        <p><b>Müşteri şikayetleri:</b> kötü yapılan işler ertesi gün geri gelebilir: iade et, ücretsiz tekrar bak ya da müşteriyi kov. Müşteri teklifinde "Ucuza Yama" ile işi %55 ücretle hemen geçiştirebilirsin ama şikayet riski var. Zor modda arızalı kalan işi indirimli (dürüst) ya da gizleyerek (riskli) verebilirsin. İtibarın ücretleri ve müşteri sıklığını etkiler.</p>
+        <p><b>Fırın ve Bakkal:</b> sokakta artık ikisi de açık. Simit ve poğaça bir sonraki işe güç verir (ilk hata sayılmaz / vidalar hızlanır), çay ikramı ücreti ve itibarı artırır, enerji içeceği zaman kazandırır, tamir kitabı XP verir. Her ürün günde en fazla 2-3 kez alınır. Açlık: tokluğun gün içinde azalır; %30'un altında vidalar yavaşlar, %10'un altında eller titrer (ek hata). Yemek yiyerek doldur.</p>
+        <p><b>Alet Çantası</b> (duraklatma menüsü): aldığın yükseltmeleri aktif/pasif yap (neon tabela ve lehim istasyonu günlük elektrik/bakım gideri çıkarır). Aletler kullandıkça kirlenir: %70'ten sonra tornavida yavaşlar, %80'den sonra kirli alet ek hata sayılır. ₺5 ve 10 dakikaya temizle.</p>
+        <button id="howClose" class="btn primary">Tamam</button>
+      </div>
+    </div>
+
+    <div id="fade"></div>
+
+    <!-- dokunmatik kontroller -->
+    <div id="joy"><div id="joyKnob"></div></div>
+    <button id="btnA" class="act">E</button>
+    <button id="btnB" class="act">GERİ</button>
+  </div>
+</div>
+
+<div id="rotate"><div class="ph"></div><div>Telefonu yatay çevir</div></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/props.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/devices.js"></script>
+<script src="js/workbench.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/macro.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/main.js"></script>
+<script src="js/extra2.js"></script>
+<script src="js/extra3.js"></script>
+<script src="js/extra4.js"></script>
+<script src="js/lang_en.js"></script>
+<script src="js/lang_en2.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/extra5.js"></script>
+<script src="js/extra6.js"></script>
+</body>
+</html>
