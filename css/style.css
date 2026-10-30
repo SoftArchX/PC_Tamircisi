@@ -9,8 +9,9 @@
   --body: 'VT323', 'Courier New', monospace;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-html, body { margin: 0; height: 100%; background: #0b0914; overflow: hidden; font-family: var(--body); color: var(--cream); overscroll-behavior: none; }
-body { display: flex; align-items: center; justify-content: center; touch-action: none; }
+html, body { margin: 0; height: 100%; height: var(--vh, 100%); width: 100%; background: #0b0914; overflow: hidden; font-family: var(--body); color: var(--cream); overscroll-behavior: none; }
+body { display: flex; align-items: center; justify-content: center; touch-action: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .hidden { display: none !important; }
 
 #screen { position: relative; background: #000; overflow: hidden; flex: 0 0 auto; }
@@ -20,7 +21,7 @@ body { display: flex; align-items: center; justify-content: center; touch-action
 #ui > #hud, #ui > #toasts, #ui > #banner, #ui > #fade { pointer-events: none; }
 
 /* ------------------------------------------------------------------ HUD */
-#hud { position: absolute; top: calc(var(--u) * 4); left: calc(var(--u) * 4); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 3); max-width: 75%; }
+#hud { position: absolute; top: calc(var(--u) * 4); left: calc(var(--u) * 4); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 3); max-width: calc(100% - var(--u) * 74); }
 .chip {
   display: inline-flex; align-items: center; gap: calc(var(--u) * 3); height: calc(var(--u) * 15);
   padding: 0 calc(var(--u) * 6); font-size: calc(var(--u) * 12); line-height: 1;
@@ -161,3 +162,57 @@ body.bench #joy, body.bench #btnA, body.bench #btnB { display: none; }
 .hardBtn { border-color: var(--red); color: var(--red); }
 .hardBtn.on { background: #5a2a3a; color: var(--amber); box-shadow: 0 0 calc(var(--u) * 6) rgba(239,111,108,.45); }
 .langBtn { border-color: var(--amber); color: var(--amber); }
+
+
+/* ---- v4: çözünürlük / taşma düzeltmeleri ----
+   Paneller artık ekrana sığmazsa kaydırılır; uzun menüler iki sütuna bölünür. */
+.panel {
+  justify-content: flex-start; overflow-y: auto; overflow-x: hidden; touch-action: pan-y;
+  padding: calc(var(--u) * 6) calc(var(--u) * 8); overscroll-behavior: contain;
+}
+.panel::before, .panel::after { content: ''; flex: 0 0 0; margin: auto 0; }   /* sığarsa ortala, sığmazsa baştan kaydır */
+.panel > * { flex-shrink: 0; max-width: 100%; }
+.card { max-height: calc(var(--u) * 214); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; width: min(calc(var(--u) * 330), 100%); }
+.card > .btn { position: sticky; bottom: 0; flex-shrink: 0; z-index: 1; box-shadow: 0 calc(var(--u) * 10) 0 calc(var(--u) * 6) var(--paper), 0 calc(var(--u) * -6) 0 calc(var(--u) * 2) var(--paper); }
+.card > .btn.primary { background: var(--paper); }
+.card p { overflow-wrap: anywhere; }
+#how .card { max-height: calc(var(--u) * 222); }
+
+/* duraklatma menüsü: 10 düğme tek sütuna sığmıyor → 2 sütun */
+#pause .card { min-width: 0; width: calc(var(--u) * 250); }
+#pause .col { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); }
+#pause .col .btn { padding: calc(var(--u) * 3) calc(var(--u) * 4); font-size: calc(var(--u) * 12); }
+#pause .col .btn:first-child { grid-column: 1 / -1; }
+#pause .col .btn:last-child { grid-column: 1 / -1; }
+
+/* başlık ekranı: düğmeler sıkışık */
+#title .btns { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 4); min-width: calc(var(--u) * 190); margin-top: calc(var(--u) * 2); }
+#title .btn { font-size: calc(var(--u) * 13); padding: calc(var(--u) * 3) calc(var(--u) * 6); }
+#title .btns .btn.primary { grid-column: 1 / -1; font-size: calc(var(--u) * 15); }
+#title .logo { font-size: calc(var(--u) * 18); }
+#title .foot { position: static; margin-top: calc(var(--u) * 2); }
+
+/* başarımlar / alet çantası: satır içi % max-height çalışmıyordu */
+#achList, #bagList { max-height: calc(var(--u) * 150) !important; overflow-y: auto; touch-action: pan-y; padding-right: calc(var(--u) * 2); }
+#achList .r { font-size: calc(var(--u) * 12); gap: calc(var(--u) * 4); overflow-wrap: anywhere; }
+#bagList .row { gap: calc(var(--u) * 5); }
+
+/* mağaza */
+#shopList { width: min(calc(var(--u) * 360), 100%); max-height: calc(var(--u) * 150); }
+.row .nm { min-width: 0; overflow-wrap: anywhere; }
+.row .ac { flex-wrap: wrap; justify-content: flex-end; }
+.row .pr { white-space: nowrap; }
+
+/* HUD kutucukları: daha az yer kaplasın, bildirimler HUD'un altına insin */
+.chip { height: calc(var(--u) * 13); padding: 0 calc(var(--u) * 5); font-size: calc(var(--u) * 11); white-space: nowrap; }
+.chip.money { font-size: calc(var(--u) * 12); }
+#toasts { top: calc(var(--u) * 56); max-width: 92%; }
+.toast { white-space: normal; text-align: center; font-size: calc(var(--u) * 12); max-width: 100%; }
+
+/* diyalog: uzun metin/seçenekte ekrandan taşmasın */
+#dialog { max-height: calc(100% - var(--u) * 16); overflow-y: auto; touch-action: pan-y; }
+#dlgChoices .btn { font-size: calc(var(--u) * 12); }
+#dlgTxt { overflow-wrap: anywhere; }
+
+/* dokunmatik: yan kontroller diyaloğun üstüne binmesin */
+@media (max-height: 360px) { .card p { line-height: 1.1; } }
