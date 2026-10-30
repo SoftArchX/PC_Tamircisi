@@ -31,7 +31,9 @@ G.C = {
 G.MATS = {
   termal:    { name: 'Termal Macun', icon: 'macun',  price: 50 },
   sivimetal: { name: 'Sıvı Metal',   icon: 'sivi',   price: 80 },
-  yedek:     { name: 'Yedek Parça',  icon: 'parca',  price: 120 }
+  yedek:     { name: 'Yedek Parça',  icon: 'parca',  price: 120 },
+  sprey:     { name: 'Temizlik Spreyi', icon: 'sprey', price: 15 },
+  mikrofiber: { name: 'Mikrofiber Bez', icon: 'bez', price: 30 }
 };
 
 G.FURN = [
@@ -46,7 +48,7 @@ G.FURN = [
 G.freshState = function () {
   return {
     v: 2, day: 1, time: G.DAY_START, money: 250,
-    mats: { termal: 2, sivimetal: 2, yedek: 1 },
+    mats: { termal: 2, sivimetal: 2, yedek: 1, sprey: 3, mikrofiber: 1 },
     furn: G.FURN.map(() => false),
     jobsDone: 0, earnedToday: 0, totalEarned: 0, stars: 0,
     scene: 'shop', px: 14 * 16, py: 9 * 16, met: {}
