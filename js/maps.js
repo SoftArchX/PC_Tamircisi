@@ -106,7 +106,7 @@ G.scenes = {};
     sc.bench = bench;
     sc.doors.push({ x: 14 * T, y: 16 * T - 6, w: 32, h: 22, to: 'street', dir: 'down', exit: 'shop' });
     sc.slots = [{ x: 112, y: 146 }, { x: 170, y: 146 }, { x: 300, y: 146 }, { x: 350, y: 120 }];
-    sc.interact.push({ x: 240, y: 84, r: 30, label: 'Tezgah', text: 'Müşteri işini kabul edince cihaz tezgaha gelir. Önce bir müşteriyle konuş.', who: 'TEZGAH' });
+    sc.interact.push({ x: 240, y: 84, r: 30, label: 'Tezgah', bench: true });   // E / A: tezgah paneli (extra8.js)
     sc.dynamic = function () {
       const f = G.state.furn, out = [];
       if (f[0]) out.push(P('sofa', 24, 176));
