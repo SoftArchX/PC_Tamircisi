@@ -111,13 +111,28 @@ G.input = (function () {
   /* ------------------------------------------ ekrana sığdır + tam ekran --- */
   I.resize = function () {
     const scr = $('screen');
-    const w = window.innerWidth, h = window.innerHeight;
+    // görünür alan: adres çubuğu / tam ekran geçişi / çentik hesaba katılır
+    const vv = window.visualViewport;
+    let w = Math.min(window.innerWidth || 0, document.documentElement.clientWidth || 1e9, vv ? vv.width : 1e9);
+    let h = Math.min(window.innerHeight || 0, vv ? vv.height : 1e9);
+    if (!isFinite(w) || w <= 0) w = 480;
+    if (!isFinite(h) || h <= 0) h = 270;
+    document.documentElement.style.setProperty('--vh', Math.floor(h) + 'px');
+    let padX = 0, padY = 0;
+    try {
+      const cs = getComputedStyle(document.body);
+      padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    } catch (e) { /* yok say */ }
+    w = Math.max(1, w - padX); h = Math.max(1, h - padY);
     const s = Math.min(w / G.W, h / G.H);
-    const pw = Math.floor(G.W * s), ph = Math.floor(G.H * s);
+    const pw = Math.max(1, Math.floor(G.W * s)), ph = Math.max(1, Math.floor(G.H * s));
     scr.style.width = pw + 'px'; scr.style.height = ph + 'px';
     document.documentElement.style.setProperty('--u', (pw / G.W).toFixed(4) + 'px');
     I.scale = pw / G.W;
   };
+  // tarayıcılar yeni boyutu geç bildirebilir: birkaç kez yeniden ölç
+  I.resizeSoon = function () { I.resize(); [60, 200, 500, 1000].forEach(t => setTimeout(I.resize, t)); };
 
   I.isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 
@@ -143,14 +158,18 @@ G.input = (function () {
     setupJoystick(); setupButtons(); setupPointer();
     I.touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
     document.body.classList.toggle('touch', I.touch);
-    window.addEventListener('resize', I.resize);
-    window.addEventListener('orientationchange', () => setTimeout(I.resize, 200));
-    document.addEventListener('fullscreenchange', I.resize);
+    window.addEventListener('resize', I.resizeSoon);
+    window.addEventListener('orientationchange', I.resizeSoon);
+    document.addEventListener('fullscreenchange', I.resizeSoon);
+    document.addEventListener('webkitfullscreenchange', I.resizeSoon);
+    window.addEventListener('pageshow', I.resizeSoon);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', I.resize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(I.resize).catch(G.noop);
     // ilk dokunuşta dokunmatik kontrolleri aç (hibrit cihazlar için)
     window.addEventListener('touchstart', () => { if (!I.touch) { I.touch = true; document.body.classList.add('touch'); } }, { passive: true });
     document.addEventListener('gesturestart', e => e.preventDefault());
     document.addEventListener('dblclick', e => e.preventDefault());
-    I.resize();
+    I.resizeSoon();
   };
 
   return I;
