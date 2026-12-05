@@ -31,9 +31,7 @@ G.C = {
 G.MATS = {
   termal:    { name: 'Termal Macun', icon: 'macun',  price: 50 },
   sivimetal: { name: 'Sıvı Metal',   icon: 'sivi',   price: 80 },
-  yedek:     { name: 'Yedek Parça',  icon: 'parca',  price: 120 },
-  sprey:     { name: 'Temizlik Spreyi', icon: 'sprey', price: 15 },
-  mikrofiber: { name: 'Mikrofiber Bez', icon: 'bez', price: 30 }
+  yedek:     { name: 'Yedek Parça',  icon: 'parca',  price: 120 }
 };
 
 G.FURN = [
@@ -42,13 +40,23 @@ G.FURN = [
   { id: 2, name: 'Malzeme Rafı',       price: 160, desc: 'Düzenli bir dükkan.' },
   { id: 3, name: 'Karşılama Halısı',   price: 120, desc: 'Kapıda güzel bir karşılama.' },
   { id: 4, name: 'Saksı Bitkisi',      price: 90,  desc: 'Bir parça yeşillik.' },
-  { id: 5, name: 'Çay Makinesi',       price: 200, desc: 'Müşteriler bayılıyor.' }
+  { id: 5, name: 'Çay Makinesi',       price: 200, desc: 'Müşteriler bayılıyor.' },
+  /* lüks mobilyalar: pahalı; ücret bonusu (bonus), günlük itibar (rep) ve günlük ek kira (rent) */
+  { id: 6,  name: 'Akvaryum',          price: 2500,  desc: 'Müşteriler sakinleşir. +%1 ücret, günlük +1 itibar.',  bonus: 0.01,  rep: 1, rent: 8 },
+  { id: 7,  name: 'Vitrin Dolabı',     price: 3800,  desc: 'Şık bir vitrin. +%1.5 ücret.',                         bonus: 0.015, rep: 0, rent: 8 },
+  { id: 8,  name: 'Büyük Ekran TV',    price: 5500,  desc: 'Bekleme keyifli geçer. +%2 ücret, günlük +1 itibar.',  bonus: 0.02,  rep: 1, rent: 10 },
+  { id: 9,  name: 'Klima',             price: 7500,  desc: 'Dükkan serin kalır. +%2 ücret.',                       bonus: 0.02,  rep: 0, rent: 12 },
+  { id: 10, name: 'Deri Koltuk',       price: 10000, desc: 'Lüks bir koltuk. +%2.5 ücret, günlük +1 itibar.',      bonus: 0.025, rep: 1, rent: 12 },
+  { id: 11, name: 'Kristal Avize',     price: 15000, desc: 'Dükkanın yıldızı. +%3 ücret, günlük +2 itibar.',       bonus: 0.03,  rep: 2, rent: 15 }
 ];
+
+/* etiketler için kısa para yazımı: 1600 -> ₺1.6K */
+G.moneyShort = n => '₺' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : n);
 
 G.freshState = function () {
   return {
     v: 2, day: 1, time: G.DAY_START, money: 250,
-    mats: { termal: 2, sivimetal: 2, yedek: 1, sprey: 3, mikrofiber: 1 },
+    mats: { termal: 2, sivimetal: 2, yedek: 1 },
     furn: G.FURN.map(() => false),
     jobsDone: 0, earnedToday: 0, totalEarned: 0, stars: 0,
     scene: 'shop', px: 14 * 16, py: 9 * 16, met: {}
