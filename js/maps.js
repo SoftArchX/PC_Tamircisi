@@ -1,4 +1,4 @@
-/* maps.js : sahneler — Sokak (Çarşı), Tamir Dükkanı, IKEA, Toptancı.
+/* maps.js : sahneler — Sokak (Çarşı), Tamir Dükkanı, Mobilyacı, Toptancı.
    Zemin karoları + prop'lar + kapılar + NPC'ler kodla üretilir. */
 'use strict';
 
@@ -40,14 +40,14 @@ G.scenes = {};
 
     const B = (bx, opt) => { const b = G.props.makeBuilding(bx * T, 4 * T, opt); sc.props.push(b); return b; };
     const fir = B(2, { wt: 8, ht: 6, wall: '#e8c98f', roof: '#b5533c', trim: '#f6ecd0', doorX: 3, awn: ['#d9534f', '#f3e7c8'], sign: 'FIRIN', signBg: '#8a5a34', signFg: '#f6ecd0' });
-    const ike = B(11, { wt: 10, ht: 6, wall: '#2c5fa8', roof: '#1f4785', trim: '#e6efff', flat: true, doorX: 4, sign: 'IKEA', signBg: '#ffd447', signFg: '#1a2a4a' });
+    const mob = B(11, { wt: 10, ht: 6, wall: '#2c5fa8', roof: '#1f4785', trim: '#e6efff', flat: true, doorX: 4, sign: 'MOBİLYA DÜNYASI', signBg: '#ffd447', signFg: '#1a2a4a' });
     const shp = B(22, { wt: 12, ht: 6, wall: '#3d7096', roof: '#5b3a4f', trim: '#d8ecf7', doorX: 5, sign: 'PC TAMİRCİSİ', signBg: '#ffb703', signFg: '#20242e' });
     const top = B(35, { wt: 10, ht: 6, wall: '#6d4f8f', roof: '#3a2a52', trim: '#e6dcf5', flat: true, doorX: 4, sign: 'TOPTANCI', signBg: '#5cc8c1', signFg: '#0d0e1a' });
     const bak = B(46, { wt: 8, ht: 6, wall: '#e0d8c4', roof: '#7a3f34', trim: '#ffffff', doorX: 3, awn: ['#3a7a4a', '#f3e7c8'], sign: 'BAKKAL', signBg: '#3a7a4a', signFg: '#f3e7c8' });
 
     // kapılar
     const door = (b, to, dest, dir) => sc.doors.push({ x: b.door.x, y: b.door.y, w: b.door.w, h: b.door.h, to: to, tx: dest[0], ty: dest[1], dir: dir });
-    door(ike, 'ikea', [14 * T + 8, 13 * T], 'up');
+    door(mob, 'mobilyaci', [14 * T + 8, 13 * T], 'up');
     door(shp, 'shop', [14 * T + 8, 13 * T], 'up');
     door(top, 'toptanci', [14 * T + 8, 13 * T], 'up');
     // kilitli kapılar
@@ -55,7 +55,7 @@ G.scenes = {};
       const b = a[0];
       sc.interact.push({ x: b.door.x + 16, y: b.door.y + 4, r: 22, label: a[2] + "'a gir", shop: a[1], who: a[2].toUpperCase() });
     });
-    sc.exits = { shop: [shp.door.x + 8, 11 * T + 2], ikea: [ike.door.x + 8, 11 * T + 2], toptanci: [top.door.x + 8, 11 * T + 2] };
+    sc.exits = { shop: [shp.door.x + 8, 11 * T + 2], mobilyaci: [mob.door.x + 8, 11 * T + 2], toptanci: [top.door.x + 8, 11 * T + 2] };
 
     // arka plan ağaçları / çalılar (binalar arası boşluklar)
     [[10, 6], [21, 5], [34, 6], [45, 5], [1, 5], [53, 5]].forEach(a => sc.props.push(P('tree', a[0] * T - 8 + 8, a[1] * T - 20)));
@@ -106,7 +106,7 @@ G.scenes = {};
     sc.bench = bench;
     sc.doors.push({ x: 14 * T, y: 16 * T - 6, w: 32, h: 22, to: 'street', dir: 'down', exit: 'shop' });
     sc.slots = [{ x: 112, y: 146 }, { x: 170, y: 146 }, { x: 300, y: 146 }, { x: 350, y: 120 }];
-    sc.interact.push({ x: 240, y: 84, r: 30, label: 'Tezgah', bench: true });   // E / A: tezgah paneli (extra8.js)
+    sc.interact.push({ x: 240, y: 84, r: 30, label: 'Tezgah', text: 'Müşteri işini kabul edince cihaz tezgaha gelir. Önce bir müşteriyle konuş.', who: 'TEZGAH' });
     sc.dynamic = function () {
       const f = G.state.furn, out = [];
       if (f[0]) out.push(P('sofa', 24, 176));
@@ -115,31 +115,39 @@ G.scenes = {};
       if (f[3]) out.push(P('rug', 214, 206));
       if (f[4]) out.push(P('plant', 438, 178));
       if (f[5]) out.push(P('tea', 20, 96));
+      if (f[6]) out.push(P('aquarium', 108, 204));
+      if (f[7]) out.push(P('vitrin', 156, 198));
+      if (f[8]) out.push(P('tvstand', 290, 204));
+      if (f[9]) out.push(P('klima', 342, 206));
+      if (f[10]) out.push(P('koltuk', 366, 206));
+      if (f[11]) out.push(P('avize', 224, 96));
       return out;
     };
     return sc;
   }
 
-  /* ================================================================== IKEA == */
-  function buildIkea() {
-    const sc = interior('ikea', 'IKEA', 'i', { wall: '#2c5fa8', trim: '#244a86' });
+  /* ============================================================== MOBİLYACI == */
+  function buildMobilyaci() {
+    const sc = interior('mobilyaci', 'Mobilya Dünyası', 'i', { wall: '#2c5fa8', trim: '#244a86' });
     const add = p => { sc.props.push(p); return p; };
     [[24, 28], [110, 28], [330, 28], [400, 28]].forEach(a => add(P('flatrack', a[0], a[1])));
     add(P('neon', 220, 18, { text: 'MOBİLYA', color: '#ffd447' }));
     add(P('cart', 420, 200));
     const items = [
       { id: 0, k: 'sofa', x: 44, y: 92 }, { id: 1, k: 'lamp2', x: 180, y: 96 }, { id: 2, k: 'shelf2', x: 280, y: 92 },
-      { id: 3, k: 'rug', x: 360, y: 100 }, { id: 4, k: 'plant', x: 84, y: 180 }, { id: 5, k: 'tea', x: 200, y: 176 }
+      { id: 3, k: 'rug', x: 360, y: 100 }, { id: 4, k: 'plant', x: 84, y: 180 }, { id: 5, k: 'tea', x: 200, y: 176 },
+      { id: 6, k: 'aquarium', x: 24, y: 134 }, { id: 7, k: 'vitrin', x: 110, y: 130 }, { id: 8, k: 'tvstand', x: 200, y: 136 },
+      { id: 9, k: 'klima', x: 262, y: 134 }, { id: 10, k: 'koltuk', x: 304, y: 138 }, { id: 11, k: 'avize', x: 380, y: 136 }
     ];
     sc.items = items;
     items.forEach(it => {
       const pr = add(P(it.k, it.x, it.y));
       it.prop = pr;
       const tagX = it.x + Math.round((pr.w - 28) / 2), tagY = it.y + pr.h + 2;
-      add(P('pricetag', tagX, tagY, { text: '◎' + G.FURN[it.id].price }));
-      sc.interact.push({ x: it.x + pr.w / 2, y: it.y + pr.h + 2, r: 26, label: G.FURN[it.id].name, shop: 'ikea', who: 'IKEA' });
+      add(P('pricetag', tagX, tagY, { text: G.moneyShort(G.FURN[it.id].price) }));
+      sc.interact.push({ x: it.x + pr.w / 2, y: it.y + pr.h + 2, r: 26, label: G.FURN[it.id].name, shop: 'mobilyaci', who: 'MOBİLYA DÜNYASI' });
     });
-    sc.doors.push({ x: 14 * T, y: 16 * T - 6, w: 32, h: 22, to: 'street', dir: 'down', exit: 'ikea' });
+    sc.doors.push({ x: 14 * T, y: 16 * T - 6, w: 32, h: 22, to: 'street', dir: 'down', exit: 'mobilyaci' });
     return sc;
   }
 
@@ -148,7 +156,7 @@ G.scenes = {};
     const sc = interior('toptanci', 'Toptancı', 'q', { wall: '#4a3a68', trim: '#3a2c54' });
     const add = p => { sc.props.push(p); return p; };
     const rk = [
-      { k: 'rack_termal', x: 44, y: 42, name: 'Termal Macun' }, { k: 'rack_sivi', x: 164, y: 42, name: 'Sıvı Metal' }, { k: 'rack_parca', x: 284, y: 42, name: 'Yedek Parça' }, { k: 'rack_temiz', x: 404, y: 42, name: 'Temizlik Malzemeleri' }
+      { k: 'rack_termal', x: 84, y: 42, name: 'Termal Macun' }, { k: 'rack_sivi', x: 218, y: 42, name: 'Sıvı Metal' }, { k: 'rack_parca', x: 352, y: 42, name: 'Yedek Parça' }
     ];
     rk.forEach(r => {
       add(P(r.k, r.x, r.y));
@@ -167,7 +175,7 @@ G.scenes = {};
   G.buildScenes = function () {
     G.scenes.street = buildStreet();
     G.scenes.shop = buildShop();
-    G.scenes.ikea = buildIkea();
+    G.scenes.mobilyaci = buildMobilyaci();
     G.scenes.toptanci = buildToptanci();
     Object.keys(G.scenes).forEach(k => { G.scenes[k].cache = null; });
   };
