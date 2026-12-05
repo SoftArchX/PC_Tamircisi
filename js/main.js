@@ -24,6 +24,7 @@ G.game = (function () {
       const raw = localStorage.getItem(G.SAVE_KEY);
       if (!raw) return false;
       const s = JSON.parse(raw), base = G.freshState();
+      if (s.scene === 'ikea') s.scene = 'mobilyaci';        // eski kayıtlar (v11 ve öncesi)
       G.state = Object.assign(base, s);
       G.state.mats = Object.assign(base.mats, s.mats || {});
       G.state.furn = G.FURN.map((f, i) => !!(s.furn && s.furn[i]));
@@ -59,7 +60,7 @@ G.game = (function () {
     Gm.mode = 'world';
     G.ui.banner(G.scenes[s.scene].name, 'Gün ' + s.day);
     if (how === 'new') {
-      setTimeout(() => G.ui.say('İPUCU', ['SoftArchX tamir dükkanına hoş geldin! Müşteriyle konuş (E / A), işi kabul et ve tezgahta cihazı sök, temizle, tamir et.', 'Malzeme bitince sokaktan Toptancı\'ya, kazandığın parayla IKEA\'ya uğra.'], null), 900);
+      setTimeout(() => G.ui.say('İPUCU', ['SoftArchX tamir dükkanına hoş geldin! Müşteriyle konuş (E / A), işi kabul et ve tezgahta cihazı sök, temizle, tamir et.', 'Malzeme bitince sokaktan Toptancı\'ya, kazandığın parayla Mobilya Dünyası\'na uğra.'], null), 900);
     }
   };
 
@@ -184,7 +185,7 @@ G.game = (function () {
       G.world.spawnCd = G.rand(3, 6);
       G.ui.updateHUD();
       G.audio.sfx.cash();
-      G.ui.toast('+◎' + res.total + '  (' + '★'.repeat(res.stars) + ')', 'good');
+      G.ui.toast('+₺' + res.total + '  (' + '★'.repeat(res.stars) + ')', 'good');
       Gm.save();
     }, () => {
       G.ui.say(c.name.toUpperCase(), [res.stars === 3 ? 'Harika iş çıkardın! Çok teşekkürler.' : (res.stars === 2 ? 'Güzel olmuş, sağ ol usta.' : (res.stars === 0 ? 'Bu hâlâ bozuk! Paramı vermem.' : 'Olsun, çalışıyor. Teşekkürler.'))], null);
