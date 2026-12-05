@@ -23,7 +23,7 @@ Oynarken hatalarla, eksik içerikle veya dengesiz ücret/zorluk değerleriyle ka
 |---|---|
 | 🔧 **Tezgah** | Tornavidayla vidaları sök (bas, tut, kaydır), parçaları tepsiye sürükle, termal macun ve sıvı metal sık, fırçala, lehimle, testi yap. |
 | 💼 **İşler** | Batarya değişimi, RAM/SSD yükseltme, ekran değişimi, virüs temizliği ve PC kurulumu. |
-| 🛒 **Alışveriş** | Malzeme için **Toptancı**, mobilya için **IKEA**, yemek için **Fırın** ve **Bakkal**. |
+| 🛒 **Alışveriş** | Malzeme için **Toptancı**, mobilya için **Mobilya Dünyası**, yemek için **Fırın** ve **Bakkal**. |
 | 📈 **Ustalık** | Her iş XP verir; seviye atlayınca ödül ve daha yüksek ücret gelir. Günlük hedef, 3 yıldız serisi, VIP müşteriler. |
 | 🏪 **Dükkan** | Mobilya ve yükseltmeler (neon tabela, lehim istasyonu vb.). Bazılarının günlük elektrik/bakım gideri vardır. |
 | 🎒 **Alet Çantası** | Yükseltmeleri aç/kapat. Aletler kullandıkça kirlenir: %70'ten sonra yavaşlar, %80'den sonra ek hata sayılır. |
@@ -34,8 +34,8 @@ Oynarken hatalarla, eksik içerikle veya dengesiz ücret/zorluk değerleriyle ka
 #### Oyun Modları
 
 - **Normal:** Talimatlar ve vurgular açıktır.
-- **Manuel mod:** Talimat ve vurgular gizlenir, ücret **x1.5**. Takılırsan `H` tuşu / İPUCU düğmesi (yarım hata).
-- **Zor mod:** Sök, tak, konnektör, vida sırasını sen belirlersin. İpucu yok, ücret **x2.4**. Eksik kalan vida/parça/konnektör cihazı bozar ve iş başarısız olur.
+- **Manuel mod:** Talimat ve vurgular gizlenir, ücret **x1.2**. Takılırsan `H` tuşu / İPUCU düğmesi (yarım hata).
+- **Zor mod:** Sök, tak, konnektör, vida sırasını sen belirlersin. İpucu yok, ücret **x1.6**. Eksik kalan vida/parça/konnektör cihazı bozar ve iş başarısız olur.
 
 ### 🕹️ Kontroller
 
@@ -54,19 +54,12 @@ Oynarken hatalarla, eksik içerikle veya dengesiz ücret/zorluk değerleriyle ka
 
 Derleme veya kurulum gerekmez, oyun saf HTML + JavaScript'tir.
 
-**Hızlı yol:** `index.html` dosyasını tarayıcıda aç.
+**Çevrimiçi (GitHub Pages):** indirmeden doğrudan tarayıcıda oyna:
 
-**Önerilen yol:** küçük bir yerel sunucuyla çalıştır.
+https://softarchx.github.io/PC_Tamircisi/
 
-```bash
-# Python ile
-python3 -m http.server 8080
+**Yerelde:** oyunu bilgisayarına indirip çalıştırmak için **tüm dosyalar** gerekir ve klasör yapısı aynen korunmalıdır: `index.html`, `css/` klasörü ve `js/` klasöründeki bütün `.js` dosyaları. Tek başına `index.html` yeterli değildir; `js/` ya da `css/` eksik olursa oyun açılmaz veya bozuk çalışır. Hepsi aynı yerdeyken `index.html` dosyasını tarayıcıda aç.
 
-# veya Node ile
-npx serve .
-```
-
-Sonra tarayıcıda `http://localhost:8080` adresine git.
 
 > Pixel fontlar (`Press Start 2P`, `VT323`) Google Fonts üzerinden yüklenir. İnternet yoksa oyun yedek fontla çalışır ama görünüm değişir.
 
@@ -148,7 +141,7 @@ A 16:9 pixel-art blend of shop management and hands-on skill. Each day runs from
 |---|---|
 | 🔧 **Workbench** | Unscrew screws with the screwdriver (press, hold, drag), drag parts to the tray, apply thermal paste and liquid metal, brush, solder, run the test. |
 | 💼 **Jobs** | Battery replacement, RAM/SSD upgrades, screen replacement, virus removal and PC builds. |
-| 🛒 **Shopping** | **Wholesaler** for supplies, **IKEA** for furniture, **Bakery** and **Grocery** for food. |
+| 🛒 **Shopping** | **Wholesaler** for supplies, **Mobilya Dünyası** for furniture, **Bakery** and **Grocery** for food. |
 | 📈 **Mastery** | Every job gives XP; leveling up brings rewards and higher pay. Daily goals, 3-star streaks, VIP customers. |
 | 🏪 **Shop** | Furniture and upgrades (neon sign, soldering station, etc.). Some have daily electricity/maintenance costs. |
 | 🎒 **Tool Bag** | Toggle upgrades on or off. Tools get dirty with use: they slow down after 70% and count as an extra mistake after 80%. |
@@ -159,8 +152,8 @@ A 16:9 pixel-art blend of shop management and hands-on skill. Each day runs from
 #### Game Modes
 
 - **Normal:** Instructions and highlights are shown.
-- **Manual mode:** Instructions and highlights are hidden, pay is **x1.5**. If you get stuck, press `H` or the HINT button (counts as half a mistake).
-- **Hard mode:** You decide the order of removing, installing, connectors and screws. No hints, pay is **x2.4**. Missing screws, parts or connectors break the device and fail the job.
+- **Manual mode:** Instructions and highlights are hidden, pay is **x1.2**. If you get stuck, press `H` or the HINT button (counts as half a mistake).
+- **Hard mode:** You decide the order of removing, installing, connectors and screws. No hints, pay is **x1.6**. Missing screws, parts or connectors break the device and fail the job.
 
 ### 🕹️ Controls
 
@@ -177,21 +170,14 @@ A 16:9 pixel-art blend of shop management and hands-on skill. Each day runs from
 
 ### 🚀 Running the Game
 
-No build or installation needed; the game is plain HTML + JavaScript.
+No build or install needed, the game is plain HTML + JavaScript.
 
-**Quick way:** open `index.html` in your browser.
+**Online (GitHub Pages):** play directly in your browser, no download needed:
 
-**Recommended way:** run it with a small local server.
+https://softarchx.github.io/PC_Tamircisi/
 
-```bash
-# With Python
-python3 -m http.server 8080
+**Locally:** to run it on your computer you need **all the files**, with the folder structure kept exactly: `index.html`, the `css/` folder and every `.js` file in the `js/` folder. `index.html` alone is not enough; if `js/` or `css/` is missing the game will not start or will run broken. With everything in place, open `index.html` in your browser.
 
-# or with Node
-npx serve .
-```
-
-Then go to `http://localhost:8080` in your browser.
 
 > The pixel fonts (`Press Start 2P`, `VT323`) load from Google Fonts. Without internet the game falls back to a default font and looks different.
 
