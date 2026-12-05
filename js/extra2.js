@@ -14,7 +14,7 @@
   const lvlOf = xp => Math.floor(Math.sqrt(xp / 40)) + 1;
   const TITLES = [[12, 'Efsane Usta'], [8, 'Başusta'], [5, 'Usta'], [3, 'Kalfa'], [1, 'Çırak']];
   const titleOf = l => TITLES.find(t => l >= t[0])[1];
-  const goalOf = day => 350 + day * 80;
+  const goalOf = day => 350 + day * 120;
 
   /* ----------------------------------------------------- yükseltmeler --- */
   const UPG = [
@@ -63,7 +63,7 @@
     ['on', 'Çalışkan', '10 iş tamamla', s => s.jobsDone >= 10, 150],
     ['otuz', 'Dükkan Dolu', '30 iş tamamla', s => s.jobsDone >= 30, 400],
     ['seri', 'Mükemmeliyetçi', 'Üst üste 3 işte 3 yıldız al', s => s.streak >= 3, 200],
-    ['zengin', 'Kumbara', 'Toplam ◎5000 kazan', s => s.totalEarned >= 5000, 300],
+    ['zengin', 'Kumbara', 'Toplam ₺5000 kazan', s => s.totalEarned >= 5000, 300],
     ['manuel', 'Gerçek Usta', 'Manuel modda 3 iş bitir', s => s.manualJobs >= 3, 300],
     ['cesit', 'Her İşten Anlar', 'Tüm iş türlerini en az bir kez yap', s => Object.keys(s.kinds).length >= nKinds(), 500],
     ['sv5', 'Usta', '5. seviyeye ulaş', s => lvlOf(s.xp) >= 5, 250],
@@ -73,7 +73,7 @@
     ACH.forEach(a => {
       if (s.ach[a[0]] || !a[3](s)) return;
       s.ach[a[0]] = 1; s.money += a[4];
-      U.toast('Başarım: ' + a[1] + '  +◎' + a[4], 'good'); G.audio.sfx.success();
+      U.toast('Başarım: ' + a[1] + '  +₺' + a[4], 'good'); G.audio.sfx.success();
     });
   }
 
@@ -82,8 +82,8 @@
   Gm.finishJob = function (c, res) {
     const s = ens();
     s.streak = res.stars === 3 ? s.streak + 1 : 0;
-    const sb = s.streak >= 2 ? Math.round(res.total * Math.min(0.5, (s.streak - 1) * 0.1)) : 0;
-    if (sb) { res.total += sb; U.toast('Seri x' + s.streak + '  +◎' + sb, 'good'); }
+    const sb = s.streak >= 2 ? Math.round(res.total * Math.min(0.25, (s.streak - 1) * 0.05)) : 0;
+    if (sb) { res.total += sb; U.toast('Seri x' + s.streak + '  +₺' + sb, 'good'); }
     s.kinds[c.jobKey] = (s.kinds[c.jobKey] || 0) + 1;
     if (wb.manual) s.manualJobs++;
     if (c.vip) s.vipDone++;
@@ -91,12 +91,12 @@
     s.xp += res.stars * 12 + Math.round(res.base / 25) + (wb.manual ? 15 : 0) + (c.vip ? 20 : 0);
     const l1 = lvlOf(s.xp);
     if (l1 > l0) {
-      const r = 100 * l1; s.money += r;
-      setTimeout(() => { U.toast('SEVİYE ' + l1 + ': ' + titleOf(l1) + '  +◎' + r, 'good'); G.audio.sfx.success(); }, 900);
+      const r = 100; s.money += r;
+      setTimeout(() => { U.toast('SEVİYE ' + l1 + ': ' + titleOf(l1) + '  +₺' + r, 'good'); G.audio.sfx.success(); }, 900);
     }
     if (s.goalDay !== s.day && s.earnedToday + res.total >= goalOf(s.day)) {
-      s.goalDay = s.day; s.money += 150;
-      setTimeout(() => U.toast('Günlük hedef tamam!  +◎150', 'good'), 1500);
+      s.goalDay = s.day; s.money += 100;
+      setTimeout(() => U.toast('Günlük hedef tamam!  +₺100', 'good'), 1500);
     }
     fj.call(Gm, c, res);
     setTimeout(() => { checkAch(s); U.updateHUD(); }, 700);
@@ -114,7 +114,7 @@
       row.innerHTML = '<div class="nm"><b></b><span class="sub"></span></div><div class="pr"></div><div class="ac"></div>';
       row.querySelector('b').textContent = u.name;
       row.querySelector('.sub').textContent = u.desc;
-      row.querySelector('.pr').textContent = s.upg[u.id] ? 'Alındı ✔' : '◎' + u.price;
+      row.querySelector('.pr').textContent = s.upg[u.id] ? 'Alındı ✔' : '₺' + u.price;
       if (!s.upg[u.id]) {
         const b = document.createElement('button');
         b.className = 'btn buy' + (s.money < u.price ? ' off' : ''); b.textContent = 'Satın Al';
@@ -135,7 +135,7 @@
   U.showDayEnd = function (info, cb) {
     sd(info, cb);
     const s = ens(), l = lvlOf(s.xp);
-    [['Günlük hedef', (s.goalDay === s.day ? '✔ ' : '✘ ') + '◎' + goalOf(s.day)], ['Usta seviyesi', 'Sv' + l + ' ' + titleOf(l)]].forEach(r => {
+    [['Günlük hedef', (s.goalDay === s.day ? '✔ ' : '✘ ') + '₺' + goalOf(s.day)], ['Usta seviyesi', 'Sv' + l + ' ' + titleOf(l)]].forEach(r => {
       const d = document.createElement('div'); d.className = 'r'; d.innerHTML = '<span></span><b></b>';
       d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1]; $('deBody').appendChild(d);
     });
@@ -154,7 +154,7 @@
     const s = ens(), box = $('achList'), l = lvlOf(s.xp); box.innerHTML = '';
     const add = (t, dim) => { const d = document.createElement('div'); d.className = 'r'; d.textContent = t; if (dim) d.style.opacity = 0.55; box.appendChild(d); };
     add('Sv' + l + ' ' + titleOf(l) + ' · XP ' + s.xp + '/' + (40 * l * l) + ' · Seri ' + s.streak);
-    ACH.forEach(a => add((s.ach[a[0]] ? '✔ ' : '🔒 ') + a[1] + ' — ' + a[2] + ' (◎' + a[4] + ')', !s.ach[a[0]]));
+    ACH.forEach(a => add((s.ach[a[0]] ? '✔ ' : '🔒 ') + a[1] + ' — ' + a[2] + ' (₺' + a[4] + ')', !s.ach[a[0]]));
     panel.classList.remove('hidden');
   });
   const sp = U.showPause;
