@@ -210,10 +210,10 @@
   const w0 = wb.start, d0 = wb.draw, k0 = wb.key, dn0 = wb.down;
 
   wb.start = function (cfg) {
-    if (G.manual) cfg.pay = Math.round(cfg.pay * 1.5);
+    if (G.manual) cfg.pay = Math.round(cfg.pay * 1.2);
     w0.call(wb, cfg);
     wb.manual = !!G.manual; wb.hints = 0;
-    if (wb.manual) wb.say('MANUEL MOD: talimat yok · İPUCU: H · ücret x1.5', C.amber, 3.5);
+    if (wb.manual) wb.say('MANUEL MOD: talimat yok · İPUCU: H · ücret x1.2', C.amber, 3.5);
   };
 
   function hint() {
@@ -250,7 +250,7 @@
   };
 
   /* mod düğmeleri: başlık ekranı + duraklatma menüsü */
-  const label = () => 'Mod: ' + (G.manual ? 'MANUEL (x1.5 ücret)' : 'Rehberli');
+  const label = () => 'Mod: ' + (G.manual ? 'MANUEL (x1.2 ücret)' : 'Rehberli');
   function toggle(parent, before) {
     const b = document.createElement('button');
     b.className = 'btn modeBtn'; b.textContent = label();
