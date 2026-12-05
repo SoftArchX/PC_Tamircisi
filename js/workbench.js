@@ -159,8 +159,8 @@ G.wb = (function () {
   W.finish = function () {
     const st = W.mistakes <= 1 ? 3 : (W.mistakes <= 3 ? 2 : 1);
     const base = W.pay, tip = Math.round(base * [0, 0, 0.1, 0.2][st]);
-    const lvl = G.state.furn.filter(Boolean).length;
-    const bonus = Math.round((base + tip) * lvl * 0.03);
+    const fb = G.econ ? G.econ.furnBonus() : G.state.furn.filter(Boolean).length * 0.03;
+    const bonus = Math.round((base + tip) * fb);
     W.log.push(G.jobs.defs[W.jobKey].deliver);
     W.result = { stars: st, base: base, tip: tip, bonus: bonus, total: base + tip + bonus, t: 0, shown: 0, mistakes: W.mistakes };
     W.mode = 'result';
@@ -388,10 +388,10 @@ G.wb = (function () {
       if (on) { G.text(ctx, '★', cxs, 71, { size: 24, align: 'center', color: '#fff3b0', shadow: false }); }
     }
     if (R.t > 2.0) {
-      const rows2 = [['Temel ücret', '◎' + R.base], ['Bahşiş', '◎' + R.tip], ['Dükkan bonusu', '◎' + R.bonus]];
+      const rows2 = [['Temel ücret', '₺' + R.base], ['Bahşiş', '₺' + R.tip], ['Dükkan bonusu', '₺' + R.bonus]];
       rows2.forEach((rw, i) => { G.text(ctx, rw[0], 300, 116 + i * 18, { size: 15, color: C.dim }); G.text(ctx, rw[1], 448, 116 + i * 18, { size: 15, align: 'right', color: C.cream }); });
       ctx.fillStyle = C.edge; ctx.fillRect(300, 170, 148, 1);
-      G.text(ctx, 'TOPLAM', 300, 176, { size: 17, color: C.green }); G.text(ctx, '◎' + R.total, 448, 176, { size: 17, align: 'right', color: C.green });
+      G.text(ctx, 'TOPLAM', 300, 176, { size: 17, color: C.green }); G.text(ctx, '₺' + R.total, 448, 176, { size: 17, align: 'right', color: C.green });
       G.text(ctx, R.mistakes + ' hata', 300, 198, { size: 12, color: C.dim });
     }
     if (R.t > 2.4) {
