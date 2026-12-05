@@ -142,6 +142,7 @@ Object.assign(G.EN, {
  "/3 seçildi": "/3 selected",
  "CPU sıcaklığı:": "CPU temperature:",
  "Çarşı": "Bazaar",
+ "Mobilya Dünyası": "Furniture World", "MOBİLYA DÜNYASI": "FURNITURE WORLD",
  "Kapıyı dene": "Open the door",
  "BİLGİ": "INFO",
  "ÇARŞI": "BAZAAR",
@@ -207,7 +208,7 @@ Object.assign(G.EN, {
  "Antivirüs taraması yapıp virüsleri sildik.": "We ran an antivirus scan and deleted the viruses.",
  "Sistemi sıfırdan kurduk.": "We reinstalled the system from scratch.",
  "YAKIN ÇEKİM  ·  Ekran değişimi": "CLOSE-UP  ·  Screen replacement",
- "MANUEL (x1.5 ücret)": "MANUAL (x1.5 pay)",
+ "MANUEL (x1.2 ücret)": "MANUAL (x1.2 pay)",
  "Takılacak vida:": "Screw to install:",
  "konnektör kaldı": "connector left",
  "SoftArchX tamir dükkanına hoş geldin! Müşteriyle konuş (E / A), işi kabul et ve tezgahta cihazı sök, temizle, tamir et.": "Welcome to the SoftArchX repair shop! Talk to a customer (E / A), accept the job, then take the device apart, clean and repair it at the workbench.",
@@ -216,14 +217,5 @@ Object.assign(G.EN, {
  "en üstteki parça": "topmost part",
  "Laptop (alt görünüm)": "Laptop (bottom view)",
  "Bilgisayar kasası (yan görünüm)": "PC case (side view)",
- "Ekran kartı (masa üstü)": "Graphics card (on table)",
- "Bir noktaya dokun": "Tap a spot",
- "Video kurgu": "Video editing",
- "Tezgah": "Workbench", "TOPTANCI": "WHOLESALER", "Fırın": "Bakery",
- "HOŞGELDİN": "WELCOME", "AÇIK": "OPEN", "TEMİZLİK": "CLEANING",
- "Laptobu yeni bataryayla teslim ettik.": "We delivered the laptop with its new battery.",
- "Eski termal macunu bezle sil.": "Wipe off the old thermal paste with a cloth.",
- "Eski termal macunu temizledik.": "We cleaned off the old thermal paste.",
- "BIOS pilini test ettik.": "We tested the BIOS battery.",
- "Sistemi temiz kur: USB ile formatla.": "Do a clean install: format with USB."
+ "Ekran kartı (masa üstü)": "Graphics card (on table)"
 });
