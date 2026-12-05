@@ -22,22 +22,22 @@
     [/^Sv(\d+) (.+?) · XP (.+?) · Seri (\d+)$/, (m, t) => 'Lv' + m[1] + ' ' + t(m[2]) + ' · XP ' + m[3] + ' · Streak ' + m[4]],
     [/^Sv(\d+) (.+)$/, (m, t) => 'Lv' + m[1] + ' ' + t(m[2])],
     [/^İtibar (\d+)(.*)$/, m => 'Reputation ' + m[1] + m[2]],
-    [/^(✔|🔒) (.+?) — (.+?) \(◎(\d+)\)$/, (m, t) => m[1] + ' ' + t(m[2]) + ' — ' + t(m[3]) + ' (◎' + m[4] + ')'],
-    [/^(\+◎\d+)\s+\((.+)\)$/, (m, t) => m[1] + '  (' + t(m[2]) + ')'],
-    [/^Seri x(\d+)\s+(\+◎\d+)$/, m => 'Streak x' + m[1] + '  ' + m[2]],
-    [/^SEVİYE (\d+): (.+?)\s+(\+◎\d+)$/, (m, t) => 'LEVEL ' + m[1] + ': ' + t(m[2]) + '  ' + m[3]],
-    [/^Başarım: (.+?)\s+(\+◎\d+)$/, (m, t) => 'Achievement: ' + t(m[1]) + '  ' + m[2]],
+    [/^(✔|🔒) (.+?) — (.+?) \(₺(\d+)\)$/, (m, t) => m[1] + ' ' + t(m[2]) + ' — ' + t(m[3]) + ' (₺' + m[4] + ')'],
+    [/^(\+₺\d+)\s+\((.+)\)$/, (m, t) => m[1] + '  (' + t(m[2]) + ')'],
+    [/^Seri x(\d+)\s+(\+₺\d+)$/, m => 'Streak x' + m[1] + '  ' + m[2]],
+    [/^SEVİYE (\d+): (.+?)\s+(\+₺\d+)$/, (m, t) => 'LEVEL ' + m[1] + ': ' + t(m[2]) + '  ' + m[3]],
+    [/^Başarım: (.+?)\s+(\+₺\d+)$/, (m, t) => 'Achievement: ' + t(m[1]) + '  ' + m[2]],
     [/^Günlük hedef tamam!\s+(.+)$/, m => 'Daily goal reached!  ' + m[1]],
     [/^Temizlenen (.+)$/, m => 'Cleaned ' + m[1]], [/^Klips: (\d+)$/, m => 'Clips: ' + m[1]],
-    [/^İade Et \(◎(\d+)\)$/, m => 'Refund (◎' + m[1] + ')'], [/^İade edildi\s+(-◎\d+)$/, m => 'Refunded  ' + m[1]],
-    [/^Ödediğim ◎(\d+) boşa gitti!$/, m => 'I paid ◎' + m[1] + ' for nothing!'],
+    [/^İade Et \(₺(\d+)\)$/, m => 'Refund (₺' + m[1] + ')'], [/^İade edildi\s+(-₺\d+)$/, m => 'Refunded  ' + m[1]],
+    [/^Ödediğim ₺(\d+) boşa gitti!$/, m => 'I paid ₺' + m[1] + ' for nothing!'],
     [/^Usta, geçen gün yaptığın (.+) işi\.\.\. (.+)$/, (m, t) => 'Boss, the ' + t(m[1]) + ' job you did the other day... ' + t(m[2])],
     [/^(.+) için yaptığın iş hâlâ arızalı\. Müşteri teslimat bekliyor\.$/, m => 'The job you did for ' + m[1] + ' is still faulty. The customer is waiting for delivery.'],
     [/^Tokluk (\d+)%(.*)$/, m => 'Fullness ' + m[1] + '%' + m[2]],
     [/^Kir: %(\d+)$/, m => 'Dirt: ' + m[1] + '%'],
-    [/^(.+) temizlendi \((\d+) dk\)$/, (m, t) => t(m[1]) + ' cleaned (' + m[2] + ' min)'],
-    [/^Günlük gider: ◎(\d+)$/, m => 'Running cost: ◎' + m[1] + '/day'],
-    [/^Günlük gider \(elektrik\/bakım\): (-◎\d+)$/, m => 'Daily running cost (power/maintenance): ' + m[1]],
+    [/^(.+) temizlendi \(10 dk\)$/, (m, t) => t(m[1]) + ' cleaned (10 min)'],
+    [/^Günlük gider: ₺(\d+)$/, m => 'Running cost: ₺' + m[1] + '/day'],
+    [/^Günlük gider \(elektrik\/bakım\): (-₺\d+)$/, m => 'Daily running cost (power/maintenance): ' + m[1]],
     [/^Hata: (.+)$/, (m, t) => 'Fault: ' + t(m[1])],
     [/^(.+) yerinde değil$/, (m, t) => t(m[1]) + ' is not in place'],
     [/^(.+) bağlantısı hatalı$/, (m, t) => t(m[1]) + ' connection is wrong'],
@@ -45,18 +45,7 @@
     [/^(.+) değiştirilmedi$/, (m, t) => t(m[1]) + ' was not replaced'],
     [/^(.+) vidaları sökülmeden zorla çıkarıldı$/, (m, t) => t(m[1]) + ' was forced out without unscrewing'],
     [/^Çıt! (.+) zarar gördü\.$/, (m, t) => 'Crack! ' + t(m[1]) + ' got damaged.'],
-    [/^(.+) alındı$/, (m, t) => t(m[1]) + ' purchased'],
-    /* müşteri istekleri: VIP öneki ve format eki, iç içe çevrilir */
-    [/^Acelem var, iyi öderim! (.+)$/, (m, t) => "I'm in a hurry, I'll pay well! " + t(m[1])],
-    [/^(.+?) Bir de format atarsan çok iyi olur\.$/, (m, t) => t(m[1]) + ' And it would be great if you reinstalled the OS too.'],
-    /* tezgah / mağaza / gün sonu */
-    [/^Önce (.+) takılmalı\.$/, (m, t) => 'Install the ' + t(m[1]) + ' first.'],
-    [/^Gün (\d+) bitti$/, m => 'Day ' + m[1] + ' over'],
-    [/^Çay x(\d+)$/, m => 'Tea x' + m[1]],
-    [/^Kalan vida: (\d+)$/, m => 'Screws left: ' + m[1]],
-    [/^Takılacak vida: (\d+)$/, m => 'Screws to fit: ' + m[1]],
-    [/^Elinde: (\d+)$/, m => 'In stock: ' + m[1]],
-    [/^(\d+) Al$/, m => 'Buy ' + m[1]]
+    [/^(.+) alındı$/, (m, t) => t(m[1]) + ' purchased']
   ];
 
   function tx(s) {
@@ -108,15 +97,16 @@
     '<b>Walk:</b> on-screen joystick or arrow keys / WASD.',
     '<b>Talk / take:</b> A button or E · <b>Back:</b> B or Esc.',
     'Talk to the customer and accept the job. The device comes to your <b>workbench</b>: unscrew with the screwdriver (press and hold, slide), drag parts to the tray on the right, apply paste and liquid metal, brush, solder, then run the test.',
-    'Buy supplies at the <b>Wholesaler</b> and furniture at <b>IKEA</b>. Few mistakes = 3 stars = tip.',
+    'Buy supplies at the <b>Wholesaler</b> and furniture at <b>Furniture World</b>. Few mistakes = 3 stars = tip.',
     '<b>New jobs:</b> battery replacement, RAM/SSD upgrade, screen replacement and virus cleanup.',
-    '<b>Manual mode:</b> switch it on from the title or pause menu. Instructions and highlights are hidden and pay is x1.5. If stuck, press H / the HINT button (half a mistake).',
+    '<b>Manual mode:</b> switch it on from the title or pause menu. Instructions and highlights are hidden and pay is x1.2. If stuck, press H / the HINT button (half a mistake).',
     '<b>Mastery:</b> every job gives XP; levelling up gives rewards and higher pay. Reach the daily goal, chain 3-star jobs for a streak and watch out for VIP customers. Buy shop upgrades at the Wholesaler and check achievements in the pause menu.',
-    '<b>Hard mode:</b> switch it on from the title or pause menu. Unscrew, remove, connect, screw: you choose the order, no hints, pay x2.4. Mistakes are not blocked and cannot be undone: a missing screw, part or connector breaks the device in the final test, the job fails and you get no pay.',
+    '<b>Hard mode:</b> switch it on from the title or pause menu. Unscrew, remove, connect, screw: you choose the order, no hints, pay x1.6. Mistakes are not blocked and cannot be undone: a missing screw, part or connector breaks the device in the final test, the job fails and you get no pay.',
     '<b>Customer complaints:</b> badly done jobs can come back the next day: refund, re-check for free, or throw the customer out. In a quote you can pick "Cheap Patch" to finish for 55% pay, but complaints are likely. In hard mode you can hand over a still-broken job at a discount (honest) or hide the fault (risky). Reputation affects pay and how often customers come.',
     '<b>Bakery and Grocery:</b> both shops on the street are now open. Simit and pogaca power up your next job (first mistake ignored / faster screws), tea treats raise pay and reputation, the energy drink gains time and the repair manual gives XP. Each item can be bought 1-3 times a day. Hunger: fullness drops through the day; below 30% screws slow down, below 10% your hands shake (extra mistake). Eat to refill.',
-    '<b>Tool Bag</b> (pause menu): switch your upgrades on or off (the neon sign and soldering station add a daily power/maintenance cost). Tools get dirty with use: above 70% the screwdriver slows down, above 80% a dirty tool counts as an extra mistake. Buy <b>Cleaning Spray</b> (10 min) or <b>Microfiber Cloth</b> (5 min, faster) at the Wholesaler; they are used up when you clean tools at the shop <b>Workbench</b> (press E next to it) or here.',
-    '<b>Leaving it unfinished:</b> you can end cleaning steps such as brushing fans, wiping old paste and the virus scan early with the "LEAVE IT" button (press twice). The more dirt or viruses are left, the more mistakes count and the more pay is deducted. In hard mode a device left too dirty will not work.'
+    '<b>Tool Bag</b> (pause menu): switch your upgrades on or off (the neon sign and soldering station add a daily power/maintenance cost). Tools get dirty with use: above 70% the screwdriver slows down, above 80% a dirty tool counts as an extra mistake. Clean them for ₺5 and 10 minutes.',
+    '<b>Leaving it unfinished:</b> you can end cleaning steps such as brushing fans, wiping old paste and the virus scan early with the "LEAVE IT" button (press twice). The more dirt or viruses are left, the more mistakes count and the more pay is deducted. In hard mode a device left too dirty will not work.',
+    '<b>Bench care:</b> in the shop press E next to the workbench: clean the bench (15 min) or organize the supplies (10 min). Every job makes the bench dirty and messy. Above 80% dirt or mess counts as an extra mistake; a spotless, tidy bench gives a 5% pay bonus.'
   ];
   const ps = Array.from(document.querySelectorAll('#how .card p')), HOW_TR = ps.map(p => p.innerHTML);
 
