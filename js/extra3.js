@@ -164,7 +164,7 @@
   wb.start = function (cfg) {
     const hard = !!G.hard, m = G.manual;
     wb.hard = hard; wb.faults = []; G.hardNow = hard;
-    if (hard) { G.manual = true; cfg.pay = Math.round(cfg.pay * 1.6); }
+    if (hard) { G.manual = true; cfg.pay = Math.round(cfg.pay * 1.35); }
     ws.call(wb, cfg);
     G.manual = m; G.hardNow = false;
     if (hard) wb.say('ZOR MOD: her şeyi sen yap · hata geri alınmaz!', C.red, 3.5);
@@ -205,7 +205,7 @@
   };
 
   /* ------------------------------------------------------------ mod düğmesi --- */
-  const label = () => 'Zor Mod: ' + (G.hard ? 'AÇIK (x2.4 ücret)' : 'Kapalı');
+  const label = () => 'Zor Mod: ' + (G.hard ? 'AÇIK (x1.6 ücret)' : 'Kapalı');
   function toggle(parent, before) {
     const b = document.createElement('button');
     b.className = 'btn hardBtn'; b.textContent = label();
