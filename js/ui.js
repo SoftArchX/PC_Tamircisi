@@ -139,26 +139,28 @@ G.ui = (function () {
   U.renderShop = function (kind) {
     const s = G.state, list = $('shopList');
     list.innerHTML = '';
-    $('shopTitle').textContent = kind === 'ikea' ? 'IKEA — Mobilya' : 'TOPTANCI — Malzeme';
-    $('shopMoney').textContent = '◎' + s.money;
+    $('shopTitle').textContent = kind === 'mobilyaci' ? 'MOBİLYA DÜNYASI — Mobilya' : 'TOPTANCI — Malzeme';
+    $('shopMoney').textContent = '₺' + s.money;
 
     if (kind === 'toptanci') {
+      const E = G.econ || { price: k => G.MATS[k].price, left: () => 99, take: () => { }, note: () => '' };
       Object.keys(G.MATS).forEach(k => {
-        const m = G.MATS[k];
+        const m = G.MATS[k], price = E.price(k);
         const row = document.createElement('div'); row.className = 'row';
         row.innerHTML = '<div class="nm"><b></b><span class="sub"></span></div><div class="pr"></div><div class="ac"></div>';
         row.querySelector('b').textContent = m.name;
-        row.querySelector('.sub').textContent = 'Elinde: ' + s.mats[k];
-        row.querySelector('.pr').textContent = '◎' + m.price;
+        row.querySelector('.sub').textContent = 'Elinde: ' + s.mats[k] + E.note(k);
+        row.querySelector('.pr').textContent = '₺' + price;
         [1, 5].forEach(n => {
           const b = document.createElement('button');
-          b.className = 'btn buy' + (s.money < n * m.price ? ' off' : '');
+          b.className = 'btn buy' + (s.money < n * price || E.left(k) < n ? ' off' : '');
           b.textContent = n + ' Al';
           b.addEventListener('pointerdown', e => {
             e.preventDefault();
-            const cost = n * m.price;
+            const cost = n * price;
+            if (E.left(k) < n) { G.audio.sfx.deny(); U.toast(E.left(k) <= 0 ? 'Bugünlük stok bitti' : 'Stok yetmiyor', 'bad'); return; }
             if (s.money < cost) { G.audio.sfx.deny(); U.toast('Yeterli paran yok', 'bad'); return; }
-            s.money -= cost; s.mats[k] += n; G.audio.sfx.cash(); U.updateHUD(); U.renderShop(kind);
+            s.money -= cost; s.mats[k] += n; E.take(k, n); G.audio.sfx.cash(); U.updateHUD(); U.renderShop(kind);
           });
           row.querySelector('.ac').appendChild(b);
         });
@@ -171,7 +173,7 @@ G.ui = (function () {
         row.innerHTML = '<div class="nm"><b></b><span class="sub"></span></div><div class="pr"></div><div class="ac"></div>';
         row.querySelector('b').textContent = f.name;
         row.querySelector('.sub').textContent = f.desc;
-        row.querySelector('.pr').textContent = owned ? 'Alındı ✔' : '◎' + f.price;
+        row.querySelector('.pr').textContent = owned ? 'Alındı ✔' : '₺' + f.price;
         if (!owned) {
           const b = document.createElement('button');
           b.className = 'btn buy' + (s.money < f.price ? ' off' : '');
@@ -206,7 +208,7 @@ G.ui = (function () {
   U.showDayEnd = function (info, cb) {
     $('deTitle').textContent = 'Gün ' + info.day + ' bitti';
     $('deBody').innerHTML = '';
-    [['Bugünkü kazanç', '◎' + info.earned], ['Tamamlanan iş', String(info.jobs)], ['Kasadaki para', '◎' + info.money]].forEach(r => {
+    [['Bugünkü kazanç', '₺' + info.earned], ['Tamamlanan iş', String(info.jobs)], ['Kasadaki para', '₺' + info.money]].forEach(r => {
       const d = document.createElement('div'); d.className = 'r'; d.innerHTML = '<span></span><b></b>';
       d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1]; $('deBody').appendChild(d);
     });
