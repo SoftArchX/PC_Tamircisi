@@ -90,7 +90,9 @@ body { display: flex; align-items: center; justify-content: center; touch-action
 .panel {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: calc(var(--u) * 6); background: rgba(6, 5, 14, .9); z-index: 5; text-align: center;
+  overflow-y: auto; overflow-x: hidden; justify-content: safe center; padding: calc(var(--u) * 6) calc(var(--u) * 8); -webkit-overflow-scrolling: touch;
 }
+.panel > * { flex-shrink: 0; max-width: 100%; }
 .panel h2 { font-family: var(--head); font-weight: normal; font-size: calc(var(--u) * 9); color: var(--amber); margin: 0; letter-spacing: 1px; }
 .card {
   min-width: calc(var(--u) * 210); max-width: calc(var(--u) * 330); padding: calc(var(--u) * 10) calc(var(--u) * 14);
@@ -116,11 +118,12 @@ body { display: flex; align-items: center; justify-content: center; touch-action
 
 /* ---------------------------------------------------------------- başlık */
 #title { background: radial-gradient(ellipse at 50% 40%, rgba(43, 37, 64, .72), rgba(10, 8, 20, .93) 75%); gap: calc(var(--u) * 7); }
-#title .logo { font-family: var(--head); font-size: calc(var(--u) * 20); color: var(--amber); text-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 #3a2a00, calc(var(--u) * 4) calc(var(--u) * 4) 0 #000; letter-spacing: 2px; }
+#title .logo { font-family: var(--head); font-size: calc(var(--u) * 17); color: var(--amber); text-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 #3a2a00, calc(var(--u) * 4) calc(var(--u) * 4) 0 #000; letter-spacing: 2px; }
 #title .sub { font-size: calc(var(--u) * 15); color: var(--teal); margin-top: calc(var(--u) * -2); }
-#title .btns { display: flex; flex-direction: column; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 6); min-width: calc(var(--u) * 130); }
-#title .btn { font-size: calc(var(--u) * 15); padding: calc(var(--u) * 5) calc(var(--u) * 12); }
-#title .foot { position: absolute; bottom: calc(var(--u) * 6); font-size: calc(var(--u) * 11); color: var(--dim); }
+#title .btns { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 4); width: calc(var(--u) * 290); max-width: 100%; }
+#title .btns .btn:first-child, #title .btns .btn:last-child { grid-column: 1 / -1; }
+#title .btn { font-size: calc(var(--u) * 13); padding: calc(var(--u) * 4) calc(var(--u) * 6); }
+#title .foot { position: static; margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * 11); color: var(--dim); }
 
 /* -------------------------------------------------- dokunmatik kontroller */
 #joy {
@@ -164,3 +167,8 @@ body.bench #joy, body.bench #btnA, body.bench #btnB { display: none; }
 .hardBtn { border-color: var(--red); color: var(--red); }
 .hardBtn.on { background: #5a2a3a; color: var(--amber); box-shadow: 0 0 calc(var(--u) * 6) rgba(239,111,108,.45); }
 .langBtn { border-color: var(--amber); color: var(--amber); }
+
+/* menüler ekrana sığsın: kısa ekranlarda butonlar iki sütun */
+#pause .card .col, #bag .card .col { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
+#pause .card .col .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card { max-height: none; }
