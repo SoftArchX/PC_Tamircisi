@@ -169,6 +169,14 @@ body.bench #joy, body.bench #btnA, body.bench #btnB { display: none; }
 .langBtn { border-color: var(--amber); color: var(--amber); }
 
 /* menüler ekrana sığsın: kısa ekranlarda butonlar iki sütun */
-#pause .card .col, #bag .card .col { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
+#pause .card .col { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
 #pause .card .col .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .card { max-height: none; }
+/* alet çantası: liste ekrana sığsın, başlıklar okunur olsun */
+#bagList { max-height: calc(var(--u) * 150) !important; overflow-y: auto; padding-right: calc(var(--u) * 3); }
+#bagList > .sub { font-size: calc(var(--u) * 11); color: var(--dim); text-align: left; margin-top: calc(var(--u) * 2); }
+#bag .row { padding: calc(var(--u) * 3) calc(var(--u) * 5); gap: calc(var(--u) * 4); }
+#bag .row .nm b { font-size: calc(var(--u) * 11); }
+#bag .row .sub { font-size: calc(var(--u) * 9); }
+#bag .row .pr { font-size: calc(var(--u) * 10); white-space: nowrap; }
+#bag .row .btn { font-size: calc(var(--u) * 10); padding: calc(var(--u) * 2) calc(var(--u) * 5); white-space: nowrap; }
