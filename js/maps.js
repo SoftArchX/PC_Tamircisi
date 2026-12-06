@@ -82,7 +82,7 @@ G.scenes = {};
     sc.npcs.push({ id: 'tahsin', name: 'Tahsin Amca', x: 10 * T + 6, y: 20 * T + 8, dir: 'left', pal: { shirt: '#8a7a5a', pants: '#3a3a44', hair: '#c9c9c9', skin: '#e0b088' }, opt: { cap: '#5a4a3a', beard: true },
       lines: [['Buyur evladım, bir çay demledim, iç de hava at.', 'Burada bilgisayar tamircisi mi? Eskiden radyo tamir ederlerdi, şimdi bunlar.'], ['Cihazın içi tozlanınca ısınır, tıpkı bizim samovar gibi.', 'Fırçayı yumuşak tut, oğlum.'], ['Gelen müşteriyi iyi ağırla, çay ikram etmeyi de unutma.']] });
     sc.npcs.push({ id: 'recep', name: 'Recep Abi', x: 31 * T + 4, y: 23 * T, dir: 'left', pal: { shirt: '#f3e7c8', pants: '#5a3a28', hair: '#2a1c12', skin: '#e6b98e' }, opt: { cap: '#f3e7c8', apron: '#d9534f' },
-      lines: [['Maraş dondurması, bıçakla yenir! Kaşıkla yemek ayıp olur.', 'Dondurmayı mı yoksa parayı mı tercih edersin? Ben ikisini de severim.'], ['Sen dükkanı işletiyorsun, biliyorum. Bir gün laptopumu da getireceğim.']] });
+      lines: [['Dondurma erimeden yenir usta, iş de bekletilmeden yapılır!', 'Dondurmayı mı yoksa parayı mı tercih edersin? Ben ikisini de severim.'], ['Sen dükkanı işletiyorsun, biliyorum. Bir gün laptopumu da getireceğim.']] });
     sc.npcs.push({ id: 'emre', name: 'Emre', x: 20 * T, y: 22 * T, dir: 'down', wander: true, pal: { shirt: '#e08a3a', pants: '#2a3348', hair: '#6a3a1a', skin: '#f4d2b0' }, opt: {},
       lines: [['Abi, oyun bilgisayarı toplarsan bana da öğret!', 'Ekran kartı büyük olsun, ben hep öyle isterim.'], ['Ben büyüyünce tamirci olacağım!']] });
     sc.npcs.push({ id: 'hanim', name: 'Nermin Hanım', x: 16 * T + 4, y: 11 * T + 4, dir: 'right', wander: true, pal: { shirt: '#7a4fc9', pants: '#3a2a4a', hair: '#8a8a8a', skin: '#e8c4a0' }, opt: {},
