@@ -32,7 +32,18 @@
     ['Depo genişletildi', 'Storage expanded'], ['Aletler aşınmış: ücret düştü!', 'Worn tools: pay reduced!'],
     ['Aletler aşınıyor: bakım zamanı yaklaşıyor.', 'Tools are wearing out: service soon.'],
     ['Aşınmış aletler yüzünden kesinti', 'Worn tool deduction'],
-    ['Yeni mobilyalar: stok ve fiyatlar günlük değişir', 'Stock and prices change daily']
+    ['Yeni mobilyalar: stok ve fiyatlar günlük değişir', 'Stock and prices change daily'],
+    ['Akvaryum', 'Aquarium'], ['Vitrin Dolabı', 'Display Cabinet'], ['Büyük Ekran TV', 'Big Screen TV'], ['Klima', 'Air Conditioner'],
+    ['Deri Koltuk', 'Leather Armchair'], ['Kristal Avize', 'Crystal Chandelier'],
+    ['Müşteriler sakinleşir. +%1 ücret, günlük +1 itibar.', 'Customers calm down. +1% pay, +1 reputation per day.'],
+    ['Şık bir vitrin. +%1.5 ücret.', 'A stylish display. +1.5% pay.'],
+    ['Bekleme keyifli geçer. +%2 ücret, günlük +1 itibar.', 'Waiting is more fun. +2% pay, +1 reputation per day.'],
+    ['Dükkan serin kalır. +%2 ücret.', 'The shop stays cool. +2% pay.'],
+    ['Lüks bir koltuk. +%2.5 ücret, günlük +1 itibar.', 'A luxury armchair. +2.5% pay, +1 reputation per day.'],
+    ['Dükkanın yıldızı. +%3 ücret, günlük +2 itibar.', 'The star of the shop. +3% pay, +2 reputation per day.'],
+    ['ÇARŞI', 'MARKET'], ['HOŞGELDİN', 'WELCOME'], ['AÇIK', 'OPEN'], ['Kapalı', 'Off'], ['Fırın', 'Bakery'], ['Bekir Usta', 'Master Bekir'], ['Ayşe', 'Ayşe'],
+    ['BIOS pilini test ettik.', 'We tested the BIOS battery.'], ['Son test', 'Final test'], ['TEST ET', 'TEST'], ['yakın çekim', 'close-up'],
+    ['Bir noktaya dokun', 'Tap a spot'], ['Virüs taraması', 'Virus scan']
   ].forEach(a => add(a[0], a[1]));
 
   const ens = () => {
@@ -54,7 +65,10 @@
       return Math.max(0, Math.min(base(k) - (e.bought[k] || 0), capOf(k) - (G.state.mats[k] || 0)));
     },
     take(k, n) { const e = ens(); e.bought[k] = (e.bought[k] || 0) + n; },
-    note(k) { const e = ens(); return (G.lang === 'en' ? ' · Stock: ' : ' · Stok: ') + Math.max(0, base(k) - (e.bought[k] || 0)) + (G.lang === 'en' ? ' · Limit: ' : ' · Sınır: ') + capOf(k); },
+    line(k) {
+      const e = ens(), n = G.state.mats[k] || 0, left = Math.max(0, base(k) - (e.bought[k] || 0));
+      return G.lang === 'en' ? 'In stock: ' + n + ' · Stock: ' + left + ' · Limit: ' + capOf(k) : 'Elinde: ' + n + ' · Stok: ' + left + ' · Sınır: ' + capOf(k);
+    },
     furnBonus() {
       let b = 0; const f = G.state.furn;
       G.FURN.forEach(m => { if (f[m.id]) b += (m.bonus !== undefined ? m.bonus : 0.03); });
