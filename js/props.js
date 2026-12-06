@@ -380,7 +380,7 @@ G.props = (function () {
     const roofH = o.flat ? 26 : 32;
     if (o.sign) {
       ctx.font = '13px ' + G.FONT;
-      const tw = Math.ceil(ctx.measureText(o.sign).width) + 12;
+      const tw = Math.ceil(ctx.measureText((G.t || (x => x))(o.sign)).width) + 12;
       const sx = Math.round(cxm - tw / 2), sy = Math.round(p.y + roofH + 1);
       r(o.signBg || '#ffb703', sx, sy, tw, 14); r(sh(o.signBg || '#ffb703', -0.35), sx, sy + 12, tw, 2); r(sh(o.signBg || '#ffb703', 0.35), sx, sy, tw, 1);
       G.text(ctx, o.sign, cxm, sy, { size: 13, align: 'center', color: o.signFg || '#20242e', shadow: false });
