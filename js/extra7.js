@@ -107,7 +107,7 @@
     const R = wb.result;
     if (wb.mode === 'result' && R && R.cut > 0 && R.t > 2.0) {
       G.text(ctx, 'Eksik temizlik', 300, 101, { size: 12, color: C.red });
-      G.text(ctx, '-◎' + R.cut, 448, 101, { size: 12, align: 'right', color: C.red });
+      G.text(ctx, '-₺' + R.cut, 448, 101, { size: 12, align: 'right', color: C.red });
     }
   };
 })();
