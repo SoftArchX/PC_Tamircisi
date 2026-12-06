@@ -250,9 +250,11 @@ G.world = (function () {
     // isim etiketleri ve etkileşim balonu
     const pr = Wd.prompt;
     if (pr) {
-      const bob = Math.sin(Wd.t * 6) * 1.5, bx = Math.round(pr.x), by = Math.round(pr.y - 38 + bob);
+      const bob = Math.sin(Wd.t * 6) * 1.5, lift = (pr.npc || pr.customer) ? 11 : 0;
+      let bx = Math.round(pr.x), by = Math.round(pr.y - 38 - lift + bob);
       ctx.font = '12px ' + G.FONT;
       const label = (G.t || (x => x))(pr.label || 'Etkileşim'), w = Math.ceil(ctx.measureText(label).width) + 26;
+      bx = Math.round(G.clamp(bx, w / 2 + 2, G.W - w / 2 - 2)); by = Math.max(by, 20);
       G.pbox(ctx, bx - w / 2, by, w, 15, 'rgba(15,12,24,.9)', G.C.amber);
       G.disc(ctx, bx - w / 2 + 9, by + 7, 5, G.C.amber);
       G.text(ctx, G.input.touch ? 'A' : 'E', bx - w / 2 + 9, by + 2, { size: 11, align: 'center', color: '#20242e', shadow: false });
