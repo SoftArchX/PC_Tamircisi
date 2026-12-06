@@ -151,7 +151,7 @@ G.world = (function () {
 
   Wd.interact = function () {
     const it = Wd.nearest();
-    if (it) G.game.runInteract(it);Refactor label assignment in world.js
+    if (it) G.game.runInteract(it);
   };
 
   /* ---------------------------------------------------------------- güncelle --- */
