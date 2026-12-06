@@ -8,7 +8,7 @@ window.G = window.G || {};
 Object.assign(G, {
   W: 480, H: 270, T: 16,                 // dahili çözünürlük (16:9) ve karo boyutu
   SAVE_KEY: 'pcTamircisi404.v2',
-  FONT: '"VT323", "Courier New", monospace',
+  FONT: '"TL", "VT323", "Courier New", monospace',
   HEAD: '"Press Start 2P", "Courier New", monospace',
   DAY_START: 9 * 60,                     // 09:00
   DAY_END: 21 * 60,                      // 21:00
