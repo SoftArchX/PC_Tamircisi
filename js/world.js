@@ -151,7 +151,7 @@ G.world = (function () {
 
   Wd.interact = function () {
     const it = Wd.nearest();
-    if (it) G.game.runInteract(it);
+    if (it) G.game.runInteract(it);Refactor label assignment in world.js
   };
 
   /* ---------------------------------------------------------------- güncelle --- */
@@ -252,7 +252,7 @@ G.world = (function () {
     if (pr) {
       const bob = Math.sin(Wd.t * 6) * 1.5, bx = Math.round(pr.x), by = Math.round(pr.y - 38 + bob);
       ctx.font = '12px ' + G.FONT;
-      const label = pr.label || 'Etkileşim', w = Math.ceil(ctx.measureText(label).width) + 26;
+      const label = (G.t || (x => x))(pr.label || 'Etkileşim'), w = Math.ceil(ctx.measureText(label).width) + 26;
       G.pbox(ctx, bx - w / 2, by, w, 15, 'rgba(15,12,24,.9)', G.C.amber);
       G.disc(ctx, bx - w / 2 + 9, by + 7, 5, G.C.amber);
       G.text(ctx, G.input.touch ? 'A' : 'E', bx - w / 2 + 9, by + 2, { size: 11, align: 'center', color: '#20242e', shadow: false });
