@@ -151,7 +151,7 @@ Object.assign(G.EN, {
  "Cihazın içi tozlanınca ısınır, tıpkı bizim samovar gibi.": "When the inside gets dusty it overheats, just like our samovar.",
  "Fırçayı yumuşak tut, oğlum.": "Keep the brush soft, son.",
  "Gelen müşteriyi iyi ağırla, çay ikram etmeyi de unutma.": "Welcome customers well, and don't forget to serve tea.",
- "Maraş dondurması, bıçakla yenir! Kaşıkla yemek ayıp olur.": "Maraş ice cream is eaten with a knife! Using a spoon would be rude.",
+ "Dondurma erimeden yenir usta, iş de bekletilmeden yapılır!": "Ice cream is eaten before it melts, pal, and work gets done before it piles up!",
  "Dondurmayı mı yoksa parayı mı tercih edersin? Ben ikisini de severim.": "Ice cream or money, which would you pick? I like both.",
  "Sen dükkanı işletiyorsun, biliyorum. Bir gün laptopumu da getireceğim.": "I know you run the shop. One day I'll bring my laptop too.",
  "Abi, oyun bilgisayarı toplarsan bana da öğret!": "Hey, if you build a gaming PC, teach me too!",
