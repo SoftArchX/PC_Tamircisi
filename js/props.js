@@ -94,7 +94,8 @@ G.props = (function () {
   });
   def('signpost', 20, 30, [[8, 22, 4, 6]], (x0, x, y, t, o) => {
     r(C.woodD, x + 9, y + 8, 2, 22); r(C.wood3, x + 1, y + 2, 18, 8); r(C.woodD, x + 1, y + 9, 18, 1);
-    G.text(cx, o.text || 'ELBİSTAN', x + 10, y + 3, { size: 8, align: 'center', color: '#3a2410', shadow: false });
+    const st = o.text || 'ÇARŞI', sl = (G.t || (z => z))(st).length;
+    G.text(cx, st, x + 10, y + 3, { size: sl > 5 ? 6 : 8, align: 'center', color: '#3a2410', shadow: false });
   });
   def('cloud', 40, 14, null, (x0, x, y) => { r('rgba(255,255,255,.12)', x, y + 4, 40, 8); r('rgba(255,255,255,.12)', x + 8, y, 22, 6); });
 
