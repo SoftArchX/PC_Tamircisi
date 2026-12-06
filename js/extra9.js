@@ -46,6 +46,8 @@
     ['Bir noktaya dokun', 'Tap a spot'], ['Tezgah', 'Workbench'], ['TOPTANCI', 'WHOLESALER'], ['FIRIN', 'BAKERY'], ['BAKKAL', 'GROCERY'], ['MOBİLYA', 'FURNITURE'], ['Toptancı', 'Wholesaler'], ['Bakkal', 'Grocery'], ['Sev', 'Pet'], ['Virüs taraması', 'Virus scan']
   ].forEach(a => add(a[0], a[1]));
 
+  G.EN['Haksızsın, Kov'] = "You're Wrong, Get Out";
+
   const ens = () => {
     const s = G.state;
     if (!s.econ) s.econ = { day: s.day, bought: {}, tier: 0, wear: 0, weekStart: s.totalEarned || 0, weekDay: s.day, adDay: 0 };
@@ -134,11 +136,10 @@
       e.weekStart = s.totalEarned || 0; e.weekDay = s.day;
     }
     s.money = Math.max(0, s.money - rent - tax);
-    U.toast(reg('Günlük kira: -₺' + rent, 'Daily rent: -$' + rent).replace('$', '₺'), 'bad');
-    if (tax) U.toast(reg('Haftalık vergi: -₺' + tax, 'Weekly tax: -₺' + tax), 'bad');
+    U.toast('Günlük kira: -₺' + rent, 'bad');
+    if (tax) U.toast('Haftalık vergi: -₺' + tax, 'bad');
     U.updateHUD();
   };
-  reg('Günlük kira: -₺', 'Daily rent: -₺');
 
   /* ------------------------------------------------------------- alet aşınması --- */
   const wf = wb.finish;
