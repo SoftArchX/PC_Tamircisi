@@ -65,7 +65,7 @@
 
   /* yazı makinesi diyaloglar */
   const U = G.ui, say = U.say, choice = U.choice;
-  U.say = (who, lines, cb) => say.call(U, tx(who), lines.map(tx), cb);
+  U.say = (who, lines, cb) => say.call(U, tx(who), Array.isArray(lines) ? lines.map(tx) : tx(lines), cb);
   U.choice = (who, text, opts) => choice.call(U, tx(who), tx(text), opts.map(o => Object.assign({}, o, { label: tx(o.label) })));
 
   /* DOM: her metin düğümünü çevir, kaynağını sakla (geri dönmek için) */
