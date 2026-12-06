@@ -143,13 +143,13 @@ G.ui = (function () {
     $('shopMoney').textContent = '₺' + s.money;
 
     if (kind === 'toptanci') {
-      const E = G.econ || { price: k => G.MATS[k].price, left: () => 99, take: () => { }, note: () => '' };
+      const E = G.econ || { price: k => G.MATS[k].price, left: () => 99, take: () => { }, line: k => 'Elinde: ' + G.state.mats[k] };
       Object.keys(G.MATS).forEach(k => {
         const m = G.MATS[k], price = E.price(k);
         const row = document.createElement('div'); row.className = 'row';
         row.innerHTML = '<div class="nm"><b></b><span class="sub"></span></div><div class="pr"></div><div class="ac"></div>';
         row.querySelector('b').textContent = m.name;
-        row.querySelector('.sub').textContent = 'Elinde: ' + s.mats[k] + E.note(k);
+        row.querySelector('.sub').textContent = E.line(k);
         row.querySelector('.pr').textContent = '₺' + price;
         [1, 5].forEach(n => {
           const b = document.createElement('button');
