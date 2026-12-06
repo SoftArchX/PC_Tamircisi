@@ -43,7 +43,7 @@
     ['Dükkanın yıldızı. +%3 ücret, günlük +2 itibar.', 'The star of the shop. +3% pay, +2 reputation per day.'],
     ['ÇARŞI', 'MARKET'], ['HOŞGELDİN', 'WELCOME'], ['AÇIK', 'OPEN'], ['Kapalı', 'Off'], ['Fırın', 'Bakery'], ['Bekir Usta', 'Master Bekir'], ['Ayşe', 'Ayşe'],
     ['BIOS pilini test ettik.', 'We tested the BIOS battery.'], ['Son test', 'Final test'], ['TEST ET', 'TEST'], ['yakın çekim', 'close-up'],
-    ['Bir noktaya dokun', 'Tap a spot'], ['Virüs taraması', 'Virus scan']
+    ['Bir noktaya dokun', 'Tap a spot'], ['Tezgah', 'Workbench'], ['Sev', 'Pet'], ['Virüs taraması', 'Virus scan']
   ].forEach(a => add(a[0], a[1]));
 
   const ens = () => {
